@@ -1,0 +1,914 @@
+{
+ "model": "Lakshmi Enclave",
+ "files": {
+  "plain": "lakshmi-enclave.glb",
+  "meshopt": "lakshmi-enclave.meshopt.glb",
+  "meta": "lakshmi-enclave.meta.json",
+  "preview": "lakshmi-enclave.glb.js"
+ },
+ "units": "metres",
+ "axes": "X right (seen from the road), Y up, Z towards the road",
+ "north": [
+  0,
+  0,
+  1
+ ],
+ "origin": "rear-left plot corner at road level",
+ "floors": "Ground floor parking, 3 floors of flats, terrace",
+ "floor_to_floor_m": 3.05,
+ "levels_m": {
+  "road": 0,
+  "ground_floor": 0.45,
+  "first_floor": 3.5,
+  "second_floor": 6.55,
+  "third_floor": 9.6,
+  "terrace": 12.65
+ },
+ "levels": [
+  {
+   "level": 0,
+   "name": "Ground floor",
+   "use": "Parking (stilt)",
+   "floor_m": 0.45
+  },
+  {
+   "level": 1,
+   "name": "First floor",
+   "use": "Flat",
+   "floor_m": 3.5
+  },
+  {
+   "level": 2,
+   "name": "Second floor",
+   "use": "Flat",
+   "floor_m": 6.55
+  },
+  {
+   "level": 3,
+   "name": "Third floor",
+   "use": "Flat",
+   "floor_m": 9.6
+  },
+  {
+   "level": 4,
+   "name": "Terrace",
+   "use": "Terrace",
+   "floor_m": 12.65
+  }
+ ],
+ "tops_m": {
+  "parapet": 13.65,
+  "headroom": 15.552,
+  "lift_room": 16.452
+ },
+ "bounds_m": {
+  "min": [
+   -3.982,
+   -1.981,
+   -3.048
+  ],
+  "max": [
+   13.007,
+   17.102,
+   22.668
+  ]
+ },
+ "building_box_m": {
+  "min": [
+   0.457,
+   0,
+   0.457
+  ],
+  "max": [
+   8.636,
+   16.452,
+   12.04
+  ]
+ },
+ "stages": [
+  {
+   "node": "stage-01-site",
+   "stage": 1,
+   "label": "The plot",
+   "parts": [
+    {
+     "node": "site-surroundings",
+     "stage": 1
+    },
+    {
+     "node": "site-plot",
+     "stage": 1,
+     "role": "ground"
+    }
+   ]
+  },
+  {
+   "node": "stage-02-footings",
+   "stage": 2,
+   "label": "Excavation, footings and pedestals",
+   "parts": [
+    {
+     "node": "footings",
+     "stage": 2
+    },
+    {
+     "node": "pedestals",
+     "stage": 2
+    }
+   ]
+  },
+  {
+   "node": "stage-03-plinth",
+   "stage": 3,
+   "label": "Plinth beams and parking floor",
+   "parts": [
+    {
+     "node": "plinth-beams",
+     "stage": 3
+    },
+    {
+     "node": "plinth",
+     "stage": 3
+    }
+   ]
+  },
+  {
+   "node": "stage-04-frame-L0",
+   "stage": 4,
+   "label": "Ground floor columns, first floor slab",
+   "level": 0,
+   "level_name": "Ground floor",
+   "parts": [
+    {
+     "node": "frame-L0",
+     "stage": 4,
+     "level": 0
+    },
+    {
+     "node": "stairs-L0",
+     "stage": 4,
+     "level": 0
+    }
+   ]
+  },
+  {
+   "node": "stage-05-frame-L1",
+   "stage": 5,
+   "label": "First floor columns, second floor slab",
+   "level": 1,
+   "level_name": "First floor",
+   "parts": [
+    {
+     "node": "frame-L1",
+     "stage": 5,
+     "level": 1
+    },
+    {
+     "node": "stairs-L1",
+     "stage": 5,
+     "level": 1
+    }
+   ]
+  },
+  {
+   "node": "stage-06-frame-L2",
+   "stage": 6,
+   "label": "Second floor columns, third floor slab",
+   "level": 2,
+   "level_name": "Second floor",
+   "parts": [
+    {
+     "node": "frame-L2",
+     "stage": 6,
+     "level": 2
+    },
+    {
+     "node": "stairs-L2",
+     "stage": 6,
+     "level": 2
+    }
+   ]
+  },
+  {
+   "node": "stage-07-frame-L3",
+   "stage": 7,
+   "label": "Third floor columns, terrace slab",
+   "level": 3,
+   "level_name": "Third floor",
+   "parts": [
+    {
+     "node": "frame-L3",
+     "stage": 7,
+     "level": 3
+    },
+    {
+     "node": "stairs-L3",
+     "stage": 7,
+     "level": 3
+    }
+   ]
+  },
+  {
+   "node": "stage-08-headroom",
+   "stage": 8,
+   "label": "Headroom and lift room",
+   "level": 4,
+   "parts": [
+    {
+     "node": "headroom",
+     "stage": 8,
+     "level": 4
+    }
+   ]
+  },
+  {
+   "node": "stage-09-masonry",
+   "stage": 9,
+   "label": "Block walls",
+   "parts": [
+    {
+     "node": "masonry-L0",
+     "stage": 9,
+     "level": 0
+    },
+    {
+     "node": "masonry-L1",
+     "stage": 9,
+     "level": 1
+    },
+    {
+     "node": "masonry-L2",
+     "stage": 9,
+     "level": 2
+    },
+    {
+     "node": "masonry-L3",
+     "stage": 9,
+     "level": 3
+    },
+    {
+     "node": "parapet",
+     "stage": 9,
+     "level": 4
+    }
+   ]
+  },
+  {
+   "node": "stage-10-facade",
+   "stage": 10,
+   "label": "Floor bands, sunshades, railings and water tank",
+   "parts": [
+    {
+     "node": "floor-bands",
+     "stage": 10
+    },
+    {
+     "node": "sunshades",
+     "stage": 10
+    },
+    {
+     "node": "railings",
+     "stage": 10
+    },
+    {
+     "node": "water-tank",
+     "stage": 10
+    }
+   ]
+  },
+  {
+   "node": "stage-11-glazing",
+   "stage": 11,
+   "label": "Windows, doors and grills",
+   "parts": [
+    {
+     "node": "glazing-L0",
+     "stage": 11,
+     "level": 0
+    },
+    {
+     "node": "glazing-L1",
+     "stage": 11,
+     "level": 1
+    },
+    {
+     "node": "glazing-L2",
+     "stage": 11,
+     "level": 2
+    },
+    {
+     "node": "glazing-L3",
+     "stage": 11,
+     "level": 3
+    },
+    {
+     "node": "glazing-headroom",
+     "stage": 11,
+     "level": 4
+    }
+   ]
+  },
+  {
+   "node": "stage-12-landscape",
+   "stage": 12,
+   "label": "Paving, compound wall, gate and trees",
+   "parts": [
+    {
+     "node": "paving",
+     "stage": 12
+    },
+    {
+     "node": "compound-wall",
+     "stage": 12
+    },
+    {
+     "node": "gate",
+     "stage": 12
+    },
+    {
+     "node": "trees",
+     "stage": 12
+    }
+   ]
+  }
+ ],
+ "rooms": [
+  {
+   "level": 0,
+   "level_name": "Ground floor",
+   "name": "LIFT",
+   "size": "5'0\" x 4'0\"",
+   "position": [
+    4.037,
+    1.65,
+    9.06
+   ]
+  },
+  {
+   "level": 0,
+   "level_name": "Ground floor",
+   "name": "STAIRCASE 6'0\" WIDE",
+   "size": null,
+   "position": [
+    8.412,
+    1.65,
+    10.392
+   ]
+  },
+  {
+   "level": 0,
+   "level_name": "Ground floor",
+   "name": "CAR PARK - 1",
+   "size": "13'7\" x 8'9\"",
+   "position": [
+    5.753,
+    1.65,
+    1.439
+   ]
+  },
+  {
+   "level": 0,
+   "level_name": "Ground floor",
+   "name": "CAR PARK -2",
+   "size": "13'7\" x 8'6\"",
+   "position": [
+    5.753,
+    1.65,
+    4.106
+   ]
+  },
+  {
+   "level": 0,
+   "level_name": "Ground floor",
+   "name": "CAR PARK -3",
+   "size": "13'7\" x 8'9\"",
+   "position": [
+    5.753,
+    1.65,
+    6.697
+   ]
+  },
+  {
+   "level": 0,
+   "level_name": "Ground floor",
+   "name": "CAR PARK -4",
+   "size": "8'6\" x 13'7\"",
+   "position": [
+    1.165,
+    1.65,
+    1.881
+   ]
+  },
+  {
+   "level": 0,
+   "level_name": "Ground floor",
+   "name": "STORE/WM ROOM",
+   "size": "6'9\" x 4'0\"",
+   "position": [
+    5.723,
+    1.65,
+    9.453
+   ]
+  },
+  {
+   "level": 0,
+   "level_name": "Ground floor",
+   "name": "TOILET",
+   "size": "3' x 4'0\"",
+   "position": [
+    7.6,
+    1.65,
+    9.126
+   ]
+  },
+  {
+   "level": 1,
+   "level_name": "First floor",
+   "name": "HALL / LIVING",
+   "size": "12'9\" x 15'0\"",
+   "position": [
+    2.136,
+    4.7,
+    7.223
+   ]
+  },
+  {
+   "level": 1,
+   "level_name": "First floor",
+   "name": "BED-ROOM-1",
+   "size": "12'7\" x 14'6\"",
+   "position": [
+    5.065,
+    4.7,
+    2.995
+   ]
+  },
+  {
+   "level": 1,
+   "level_name": "First floor",
+   "name": "TOILET",
+   "size": "4'0\" x 6'10\"",
+   "position": [
+    3.492,
+    4.7,
+    1.394
+   ]
+  },
+  {
+   "level": 1,
+   "level_name": "First floor",
+   "name": "LIFT",
+   "size": "5'0\" x 4'0\"",
+   "position": [
+    4.035,
+    4.7,
+    9.06
+   ]
+  },
+  {
+   "level": 1,
+   "level_name": "First floor",
+   "name": "SIT-OUT",
+   "size": "9'9\" x 6'0\"",
+   "position": [
+    1.509,
+    4.7,
+    10.879
+   ]
+  },
+  {
+   "level": 1,
+   "level_name": "First floor",
+   "name": "TOILET",
+   "size": "6'9\" x 4'0\"",
+   "position": [
+    7.101,
+    4.7,
+    8.762
+   ]
+  },
+  {
+   "level": 1,
+   "level_name": "First floor",
+   "name": "POOJA",
+   "size": "4'0\" x 3'0\"",
+   "position": [
+    3.598,
+    4.7,
+    3.22
+   ]
+  },
+  {
+   "level": 1,
+   "level_name": "First floor",
+   "name": "KITCHEN",
+   "size": "8'3\" x 7'4\"",
+   "position": [
+    1.645,
+    4.7,
+    2.667
+   ]
+  },
+  {
+   "level": 1,
+   "level_name": "First floor",
+   "name": "UTILITY",
+   "size": "8'3\" x 3'0\"",
+   "position": [
+    1.478,
+    4.7,
+    0.79
+   ]
+  },
+  {
+   "level": 1,
+   "level_name": "First floor",
+   "name": "FOYER",
+   "size": "9'9\" x 4'6\"",
+   "position": [
+    1.964,
+    4.7,
+    8.806
+   ]
+  },
+  {
+   "level": 1,
+   "level_name": "First floor",
+   "name": "STAIRCASE 6'0\" WIDE",
+   "size": null,
+   "position": [
+    8.41,
+    4.7,
+    10.392
+   ]
+  },
+  {
+   "level": 1,
+   "level_name": "First floor",
+   "name": "BED-ROOM-2",
+   "size": "10'0\" x 11'0\"",
+   "position": [
+    5.797,
+    4.7,
+    7.626
+   ]
+  },
+  {
+   "level": 1,
+   "level_name": "First floor",
+   "name": "BALCONY 2'5\"WIDE",
+   "size": null,
+   "position": [
+    7.827,
+    4.7,
+    6.529
+   ]
+  },
+  {
+   "level": 1,
+   "level_name": "First floor",
+   "name": "DRESS",
+   "size": "3'0\" x 4'6\"",
+   "position": [
+    5.429,
+    4.7,
+    9.276
+   ]
+  },
+  {
+   "level": 2,
+   "level_name": "Second floor",
+   "name": "HALL / LIVING",
+   "size": "12'9\" x 15'0\"",
+   "position": [
+    2.136,
+    7.75,
+    7.223
+   ]
+  },
+  {
+   "level": 2,
+   "level_name": "Second floor",
+   "name": "BED-ROOM-1",
+   "size": "12'7\" x 14'6\"",
+   "position": [
+    5.065,
+    7.75,
+    2.995
+   ]
+  },
+  {
+   "level": 2,
+   "level_name": "Second floor",
+   "name": "TOILET",
+   "size": "4'0\" x 6'10\"",
+   "position": [
+    3.492,
+    7.75,
+    1.394
+   ]
+  },
+  {
+   "level": 2,
+   "level_name": "Second floor",
+   "name": "LIFT",
+   "size": "5'0\" x 4'0\"",
+   "position": [
+    4.035,
+    7.75,
+    9.06
+   ]
+  },
+  {
+   "level": 2,
+   "level_name": "Second floor",
+   "name": "SIT-OUT",
+   "size": "9'9\" x 6'0\"",
+   "position": [
+    1.509,
+    7.75,
+    10.879
+   ]
+  },
+  {
+   "level": 2,
+   "level_name": "Second floor",
+   "name": "TOILET",
+   "size": "6'9\" x 4'0\"",
+   "position": [
+    7.101,
+    7.75,
+    8.762
+   ]
+  },
+  {
+   "level": 2,
+   "level_name": "Second floor",
+   "name": "POOJA",
+   "size": "4'0\" x 3'0\"",
+   "position": [
+    3.598,
+    7.75,
+    3.22
+   ]
+  },
+  {
+   "level": 2,
+   "level_name": "Second floor",
+   "name": "KITCHEN",
+   "size": "8'3\" x 7'4\"",
+   "position": [
+    1.645,
+    7.75,
+    2.667
+   ]
+  },
+  {
+   "level": 2,
+   "level_name": "Second floor",
+   "name": "UTILITY",
+   "size": "8'3\" x 3'0\"",
+   "position": [
+    1.478,
+    7.75,
+    0.79
+   ]
+  },
+  {
+   "level": 2,
+   "level_name": "Second floor",
+   "name": "FOYER",
+   "size": "9'9\" x 4'6\"",
+   "position": [
+    1.964,
+    7.75,
+    8.806
+   ]
+  },
+  {
+   "level": 2,
+   "level_name": "Second floor",
+   "name": "STAIRCASE 6'0\" WIDE",
+   "size": null,
+   "position": [
+    8.41,
+    7.75,
+    10.392
+   ]
+  },
+  {
+   "level": 2,
+   "level_name": "Second floor",
+   "name": "BED-ROOM-2",
+   "size": "10'0\" x 11'0\"",
+   "position": [
+    5.797,
+    7.75,
+    7.626
+   ]
+  },
+  {
+   "level": 2,
+   "level_name": "Second floor",
+   "name": "BALCONY 2'5\"WIDE",
+   "size": null,
+   "position": [
+    7.827,
+    7.75,
+    6.529
+   ]
+  },
+  {
+   "level": 2,
+   "level_name": "Second floor",
+   "name": "DRESS",
+   "size": "3'0\" x 4'6\"",
+   "position": [
+    5.429,
+    7.75,
+    9.276
+   ]
+  },
+  {
+   "level": 3,
+   "level_name": "Third floor",
+   "name": "HALL / LIVING",
+   "size": "12'9\" x 15'0\"",
+   "position": [
+    2.136,
+    10.8,
+    7.223
+   ]
+  },
+  {
+   "level": 3,
+   "level_name": "Third floor",
+   "name": "BED-ROOM-1",
+   "size": "12'7\" x 14'6\"",
+   "position": [
+    5.065,
+    10.8,
+    2.995
+   ]
+  },
+  {
+   "level": 3,
+   "level_name": "Third floor",
+   "name": "TOILET",
+   "size": "4'0\" x 6'10\"",
+   "position": [
+    3.492,
+    10.8,
+    1.394
+   ]
+  },
+  {
+   "level": 3,
+   "level_name": "Third floor",
+   "name": "LIFT",
+   "size": "5'0\" x 4'0\"",
+   "position": [
+    4.035,
+    10.8,
+    9.06
+   ]
+  },
+  {
+   "level": 3,
+   "level_name": "Third floor",
+   "name": "SIT-OUT",
+   "size": "9'9\" x 6'0\"",
+   "position": [
+    1.509,
+    10.8,
+    10.879
+   ]
+  },
+  {
+   "level": 3,
+   "level_name": "Third floor",
+   "name": "TOILET",
+   "size": "6'9\" x 4'0\"",
+   "position": [
+    7.101,
+    10.8,
+    8.762
+   ]
+  },
+  {
+   "level": 3,
+   "level_name": "Third floor",
+   "name": "POOJA",
+   "size": "4'0\" x 3'0\"",
+   "position": [
+    3.598,
+    10.8,
+    3.22
+   ]
+  },
+  {
+   "level": 3,
+   "level_name": "Third floor",
+   "name": "KITCHEN",
+   "size": "8'3\" x 7'4\"",
+   "position": [
+    1.645,
+    10.8,
+    2.667
+   ]
+  },
+  {
+   "level": 3,
+   "level_name": "Third floor",
+   "name": "UTILITY",
+   "size": "8'3\" x 3'0\"",
+   "position": [
+    1.478,
+    10.8,
+    0.79
+   ]
+  },
+  {
+   "level": 3,
+   "level_name": "Third floor",
+   "name": "FOYER",
+   "size": "9'9\" x 4'6\"",
+   "position": [
+    1.964,
+    10.8,
+    8.806
+   ]
+  },
+  {
+   "level": 3,
+   "level_name": "Third floor",
+   "name": "STAIRCASE 6'0\" WIDE",
+   "size": null,
+   "position": [
+    8.41,
+    10.8,
+    10.392
+   ]
+  },
+  {
+   "level": 3,
+   "level_name": "Third floor",
+   "name": "BED-ROOM-2",
+   "size": "10'0\" x 11'0\"",
+   "position": [
+    5.797,
+    10.8,
+    7.626
+   ]
+  },
+  {
+   "level": 3,
+   "level_name": "Third floor",
+   "name": "BALCONY 2'5\"WIDE",
+   "size": null,
+   "position": [
+    7.827,
+    10.8,
+    6.529
+   ]
+  },
+  {
+   "level": 3,
+   "level_name": "Third floor",
+   "name": "DRESS",
+   "size": "3'0\" x 4'6\"",
+   "position": [
+    5.429,
+    10.8,
+    9.276
+   ]
+  }
+ ],
+ "materials": [
+  "Concrete",
+  "Wall",
+  "Trim",
+  "Glass",
+  "Frame",
+  "Steel",
+  "Door",
+  "Earth",
+  "Ground",
+  "Paving",
+  "Road",
+  "Marking",
+  "Trunk",
+  "Foliage",
+  "Tank"
+ ],
+ "assumed": [
+  "Front windows WL and WS",
+  "Sit-out parapet 0.9 m with a steel rail",
+  "1 ft sunshades over exterior windows",
+  "Floor bands",
+  "Headroom 2.75 m and lift room 3.65 m",
+  "Compound wall 1.5 m (front 1.2 m) and gate",
+  "Water tank",
+  "Road width"
+ ]
+}

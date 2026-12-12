@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lakshmi Enclave · model check</title>
+<!-- Review page for the generated model and plans. Opens straight from disk: the GLB and the SVGs are loaded as scripts. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #efebe3; --ink: #1f2124; --soft: #6d7076; --line: #d4cec2; --accent: #b5542c; --blue: #123a63;
+    --panel: rgba(250, 248, 244, 0.92); --font: "Anek Latin", "Inter", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink); font: 14px/1.4 var(--font); overflow: hidden; }
+  body.blueprint { --paper: #123a63; --panel: rgba(16, 50, 86, 0.9); --ink: #eaf2fb; --soft: #9fb7d1; --line: #2f5a86; }
+  #view { position: fixed; inset: 0; display: block; width: 100%; height: 100%; }
+  #labels { position: fixed; inset: 0; pointer-events: none; }
+  .room { font: 500 11px/1.15 var(--font); color: var(--ink); text-align: center; text-shadow: 0 0 3px var(--paper), 0 0 3px var(--paper); white-space: nowrap; }
+  .room small { display: block; font-weight: 400; color: var(--soft); }
+  header { position: fixed; top: 16px; left: 18px; max-width: 440px; pointer-events: none; }
+  header h1 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: 0.01em; }
+  header p { margin: 2px 0 0; color: var(--soft); }
+  #status { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); color: var(--soft); }
+  .bar { position: fixed; display: flex; gap: 6px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 6px; backdrop-filter: blur(6px); }
+  #tools { top: 14px; right: 14px; flex-wrap: wrap; justify-content: flex-end; max-width: 520px; }
+  #timeline { left: 50%; bottom: 16px; transform: translateX(-50%); width: min(760px, calc(100vw - 28px)); padding: 8px 12px 10px; flex-direction: column; align-items: stretch; gap: 4px; }
+  .row { display: flex; align-items: center; gap: 10px; }
+  #stageName { font-weight: 600; min-width: 0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #stageNo { font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 600; }
+  input[type=range] { width: 100%; accent-color: var(--accent); margin: 0; }
+  .ticks { display: grid; font-size: 10px; color: var(--soft); text-align: center; font-variant-numeric: tabular-nums; }
+  button, select { font: 500 13px var(--font); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 7px; padding: 5px 10px; cursor: pointer; }
+  button[aria-pressed=true] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  select option { color: #1f2124; }
+  label.sel { display: flex; align-items: center; gap: 6px; color: var(--soft); }
+  #play { min-width: 64px; }
+  #drawer { position: fixed; top: 64px; right: 14px; bottom: 112px; width: min(460px, calc(100vw - 28px)); background: #fff; color: #1f2124; border: 1px solid #d4cec2; border-radius: 12px; display: none; flex-direction: column; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.12); }
+  #drawer.open { display: flex; }
+  #drawer nav { display: flex; gap: 6px; padding: 8px; border-bottom: 1px solid #e6e1d8; align-items: center; }
+  #drawer nav button { color: #1f2124; border-color: #d4cec2; }
+  #drawer nav button[aria-pressed=true] { background: #1f2124; color: #fff; }
+  #drawer nav span { margin-left: auto; color: #6d7076; font-size: 12px; }
+  #planBox { flex: 1; overflow: auto; padding: 10px; display: grid; place-items: center; }
+  #planBox svg { width: 100%; height: auto; max-height: 100%; }
+  @media (max-width: 640px) { header { max-width: calc(100vw - 36px); } header h1 { font-size: 17px; } #tools { top: auto; bottom: 112px; left: 14px; right: 14px; justify-content: center; max-width: none; } #drawer { top: 84px; bottom: 170px; } }
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="3D model of Lakshmi Enclave"></canvas>
+<div id="labels" aria-hidden="true"></div>
+<header>
+  <h1>Lakshmi Enclave</h1>
+  <p id="sub">Built from the DWG. Drag to orbit, scroll to zoom.</p>
+</header>
+<div id="status" role="status">Loading the model…</div>
+<div id="tools" class="bar" role="toolbar" aria-label="View">
+  <button id="look" aria-pressed="false" title="Show the model as line drawing">Blueprint</button>
+  <label class="sel">Cut at
+    <select id="cut" aria-label="Cut the model at a floor"><option value="">No cut</option></select>
+  </label>
+  <button id="plansBtn" aria-pressed="false" aria-controls="drawer">Plans</button>
+  <button id="reset" title="Back to the road view">Reset view</button>
+</div>
+<div id="timeline" class="bar" aria-label="Construction stages">
+  <div class="row">
+    <button id="play" aria-pressed="false">Play</button>
+    <span id="stageNo">—</span>
+    <span id="stageName">—</span>
+  </div>
+  <input id="stage" type="range" min="1" max="1" value="1" step="1" aria-label="Construction stage">
+  <div id="ticks" class="ticks"></div>
+</div>
+<aside id="drawer" aria-label="Plans from the DWG">
+  <nav>
+    <button data-plan="typical" aria-pressed="true">1st to 3rd floor</button>
+    <button data-plan="stilt" aria-pressed="false">Ground floor (parking)</button>
+    <span>Road at the bottom</span>
+  </nav>
+  <div id="planBox"></div>
+</aside>
+
+<script src="model/lakshmi-enclave.glb.js"></script>
+<script src="plans/plans.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+const META = window.LAKSHMI_META, $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const status = $('status');
+if (!META || !window.LAKSHMI_GLB_B64) { status.textContent = 'Model files are missing. Run npm run all in tools/.'; throw new Error('missing model'); }
+$('sub').textContent = `${META.floors} · road on the north side · drag to orbit, scroll to zoom`;
+
+// ---------------------------------------------------------------- renderer, scene, lights
+const canvas = $('view');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+const labels = new CSS2DRenderer({ element: $('labels') });
+const scene = new THREE.Scene();
+const PAPER = new THREE.Color('#efebe3'), BLUE = new THREE.Color('#123a63');
+scene.background = PAPER.clone();
+scene.fog = new THREE.Fog(PAPER.clone(), 70, 190);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.55;
+scene.add(new THREE.HemisphereLight('#e4ecf3', '#8a7a66', 1.1));
+const sun = new THREE.DirectionalLight('#fff4e5', 2.6);
+sun.position.set(-14, 26, 22);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -22, right: 22, top: 22, bottom: -22, near: 1, far: 90 });
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; sun.shadow.radius = 3;
+const box = META.building_box_m, center = new THREE.Vector3().addVectors(new THREE.Vector3(...box.min), new THREE.Vector3(...box.max)).multiplyScalar(0.5);
+sun.target.position.copy(center).setY(0);
+scene.add(sun, sun.target);
+const floorPlane = new THREE.Mesh(new THREE.CircleGeometry(260, 64), new THREE.MeshStandardMaterial({ color: '#dcd6ca', roughness: 1 }));
+floorPlane.rotation.x = -Math.PI / 2; floorPlane.position.y = -0.31; floorPlane.receiveShadow = true;
+scene.add(floorPlane);
+
+// ---------------------------------------------------------------- camera
+const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 600);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.495; controls.minDistance = 4; controls.maxDistance = 120;
+const HOME = { pos: new THREE.Vector3(center.x - 19, 17, center.z + 33), target: new THREE.Vector3(center.x, 6.2, center.z) };
+function home() { camera.position.copy(HOME.pos); controls.target.copy(HOME.target); controls.update(); }
+home();
+function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); labels.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+
+// ---------------------------------------------------------------- model
+const bin = Uint8Array.from(atob(window.LAKSHMI_GLB_B64), c => c.charCodeAt(0)).buffer;
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+const gltf = await new Promise((ok, fail) => loader.parse(bin, '', ok, fail)).catch(e => { status.textContent = `Could not read the model: ${e.message || e}`; throw e; });
+const model = gltf.scene;
+scene.add(model);
+const root = model.getObjectByName('lakshmi-enclave') || model;
+const stages = root.children.filter(o => o.userData && o.userData.stage).sort((a, b) => a.userData.stage - b.userData.stage);
+const meshes = [];
+model.traverse(o => {
+  if (!o.isMesh) return;
+  o.castShadow = o.receiveShadow = true;
+  o.userData.built = o.material;
+  meshes.push(o);
+});
+for (const s of stages) for (const p of s.children) p.userData.home = p.position.clone();
+const plotEarth = model.getObjectByName('site-plot');
+status.remove();
+
+// ---------------------------------------------------------------- stages
+const range = $('stage'), N = stages.length;
+range.max = String(N); range.value = String(N);
+const ticks = $('ticks'); ticks.style.gridTemplateColumns = `repeat(${N}, 1fr)`;
+ticks.innerHTML = stages.map(s => `<span title="${s.userData.label}">${s.userData.stage}</span>`).join('');
+const tweens = [];
+let shown = N;
+function setStage(n, animate = true) {
+  n = Math.max(1, Math.min(N, n));
+  stages.forEach((s, i) => { s.visible = i < n; });
+  if (animate && !reduce && n === shown + 1) {
+    const s = stages[n - 1], t0 = performance.now();
+    s.children.forEach((p, i) => tweens.push({ p, t0: t0 + i * 110, dur: 850, dy: 3.2 }));
+  }
+  shown = n; range.value = String(n);
+  const s = stages[n - 1].userData;
+  $('stageNo').textContent = `${String(s.stage).padStart(2, '0')} / ${N}`;
+  $('stageName').textContent = s.label;
+  // While the footings are the newest work, see through the ground.
+  setEarthSeeThrough(stages[n - 1].name.includes('footings'));
+}
+const earthMats = new Set();
+plotEarth?.traverse(o => { if (o.isMesh) earthMats.add(o.material); });
+let seeThrough = false, blueprint = false;
+const updateFloor = () => { floorPlane.visible = !seeThrough && !blueprint; };
+function setEarthSeeThrough(on) { seeThrough = on; for (const m of earthMats) { m.transparent = on; m.opacity = on ? 0.3 : 1; m.depthWrite = !on; m.needsUpdate = true; } updateFloor(); }
+range.addEventListener('input', () => { stopPlay(); setStage(+range.value); });
+let playTimer = null;
+function stopPlay() { clearInterval(playTimer); playTimer = null; $('play').textContent = 'Play'; $('play').setAttribute('aria-pressed', 'false'); }
+$('play').addEventListener('click', () => {
+  if (playTimer) return stopPlay();
+  $('play').textContent = 'Pause'; $('play').setAttribute('aria-pressed', 'true');
+  setStage(1, false);
+  playTimer = setInterval(() => { if (shown >= N) stopPlay(); else setStage(shown + 1); }, 1500);
+});
+addEventListener('keydown', e => {
+  if (e.target.closest('select, input, button')) return;
+  if (e.key === 'ArrowRight') { stopPlay(); setStage(shown + 1); } else if (e.key === 'ArrowLeft') { stopPlay(); setStage(shown - 1, false); }
+});
+setStage(N, false);
+
+// ---------------------------------------------------------------- blueprint look
+const lineMat = new THREE.LineBasicMaterial({ color: '#e8f1fb', transparent: true, opacity: 0.75 });
+const ghostMat = new THREE.MeshBasicMaterial({ color: '#4f86c0', transparent: true, opacity: 0.1, depthWrite: false, side: THREE.DoubleSide });
+let edgesMade = false;
+function setBlueprint(on) {
+  document.body.classList.toggle('blueprint', on);
+  $('look').setAttribute('aria-pressed', String(on));
+  if (on && !edgesMade) {
+    for (const m of meshes) { const e = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 25), lineMat); e.name = 'edges'; e.visible = false; m.add(e); }
+    edgesMade = true;
+  }
+  for (const m of meshes) {
+    m.material = on ? ghostMat : m.userData.built;
+    m.castShadow = !on;
+    const e = m.getObjectByName('edges'); if (e) e.visible = on;
+  }
+  blueprint = on; updateFloor();
+  scene.background = on ? BLUE.clone() : PAPER.clone();
+  scene.fog.color.copy(on ? BLUE : PAPER);
+}
+$('look').addEventListener('click', () => setBlueprint(!document.body.classList.contains('blueprint')));
+
+// ---------------------------------------------------------------- cut at a floor, with room names
+const cutSel = $('cut');
+cutSel.insertAdjacentHTML('beforeend', META.levels.filter(l => l.use !== 'Terrace').map(l => `<option value="${l.level}">${l.name}${l.level === 0 ? ' (parking)' : ''}</option>`).join(''));
+const clip = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);
+const roomTags = META.rooms.map(r => {
+  const el = document.createElement('div'); el.className = 'room';
+  el.innerHTML = `${r.name}${r.size ? `<small>${r.size}</small>` : ''}`;
+  const o = new CSS2DObject(el); o.position.set(...r.position); o.visible = false; o.userData.level = r.level;
+  scene.add(o); return o;
+});
+function setCut(v) {
+  if (v === '') { renderer.clippingPlanes = []; roomTags.forEach(t => { t.visible = false; }); return; }
+  const k = +v, y = META.levels[k].floor_m + 1.2;
+  clip.constant = y; renderer.clippingPlanes = [clip];
+  roomTags.forEach(t => { t.visible = t.userData.level === k; });
+  if (shown < N) setStage(N, false);
+  camera.position.set(center.x - 6, y + 22, center.z + 16); controls.target.set(center.x, y - 1, center.z); controls.update();
+}
+cutSel.addEventListener('change', () => setCut(cutSel.value));
+$('reset').addEventListener('click', () => { cutSel.value = ''; setCut(''); home(); });
+
+// ---------------------------------------------------------------- plans drawer
+const drawer = $('drawer'), planBox = $('planBox');
+function showPlan(name) {
+  planBox.innerHTML = (window.LAKSHMI_PLANS || {})[name] || '<p>Plans missing. Run npm run plans in tools/.</p>';
+  planBox.querySelector('svg')?.classList.toggle('draw', !reduce);
+  drawer.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.plan === name)));
+}
+drawer.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => showPlan(b.dataset.plan)));
+$('plansBtn').addEventListener('click', () => {
+  const open = !drawer.classList.contains('open');
+  drawer.classList.toggle('open', open); $('plansBtn').setAttribute('aria-pressed', String(open));
+  if (open) showPlan(drawer.querySelector('nav button[aria-pressed=true]').dataset.plan);
+});
+
+// ---------------------------------------------------------------- loop
+const ease = t => 1 - Math.pow(1 - t, 3);
+renderer.setAnimationLoop(now => {
+  for (let i = tweens.length - 1; i >= 0; i--) {
+    const w = tweens[i], t = Math.min(1, Math.max(0, (now - w.t0) / w.dur));
+    w.p.position.y = w.p.userData.home.y + w.dy * (1 - ease(t));
+    if (t >= 1) tweens.splice(i, 1);
+  }
+  controls.update();
+  renderer.render(scene, camera);
+  labels.render(scene, camera);
+});
+window.__lk = { THREE, scene, camera, controls, stages, setStage, setBlueprint, setCut };
+</script>
+</body>
+</html>

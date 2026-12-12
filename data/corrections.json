@@ -1,0 +1,68 @@
+{
+  "_about": "Hand corrections applied on top of house.raw.json (auto-extracted from the DWG). Keys are orientation + inner face + start, in plot feet: e.g. v2.00:7.03 = vertical band whose faces start at x=2.00, running from y=7.03. Origin = rear-left plot corner, x to the right, y towards the road.",
+  "source": "LAKSHMI ENCLAVE FINAL.dwg, revised pair: PROPOSED STILT FLOOR PLAN + PROPOSED GF+3FLOORS(TYPICAL). Plot 30'4\" x 41'0\" (matches structure.json).",
+  "typical": {
+    "dropWalls": {
+      "h3.50:27.66": "wardrobe stub at right wall",
+      "h7.03:2.00": "kitchen hob symbol",
+      "h8.60:2.00": "kitchen hob symbol",
+      "v2.00:7.03": "kitchen hob symbol",
+      "v2.51:7.30": "kitchen hob symbol",
+      "v3.00:7.30": "kitchen hob symbol",
+      "v3.49:7.03": "kitchen hob symbol",
+      "v14.03:18.19": "TV unit (furniture)",
+      "v14.03:21.91": "TV unit (furniture)"
+    },
+    "dropOpenings": {
+      "h1.50:10.25": "duplicate of toilet ventilator V",
+      "v2.16:33.00": "sit-out inner line, not an opening",
+      "v17.25:32.50": "lobby is open to the staircase",
+      "v20.75:32.50": "inside the staircase",
+      "v25.25:28.00": "toilet fixture lines",
+      "v28.00:28.00": "duplicate of toilet ventilator V",
+      "h8.33:10.75": "wash-basin niche; wall behind is kept"
+    },
+    "retype": {
+      "h12.50:7.75": { "kind": "opening", "tag": null, "note": "kitchen open to dining" },
+      "h28.00:17.25": { "kind": "opening", "tag": null, "note": "bedroom-2 to dress, no door" },
+      "h32.50:13.25": { "kind": "door", "tag": "DL", "note": "lift door" },
+      "v11.75:32.50": { "kind": "grill", "tag": "SS", "note": "S.S. safety grill between lift lobby and sit-out" }
+    },
+    "partial": [
+      { "wall": "h39.00:2.00", "s": 2.0, "e": 11.75, "height_m": 0.9, "rail": true, "note": "sit-out parapet with steel rail" }
+    ],
+    "addOpenings": [
+      { "o": "h", "c0": 39.0, "c1": 39.5, "s": 13.25, "e": 16.25, "kind": "window", "tag": "WL", "note": "lift lobby window (assumed, front wall is plain in the drawing)" },
+      { "o": "h", "c0": 39.0, "c1": 39.5, "s": 19.0, "e": 26.0, "kind": "window", "tag": "WS", "sill_m": 0.75, "head_m": 2.6, "note": "staircase window (assumed)" }
+    ],
+    "fill": {}
+  },
+  "stilt": {
+    "dropWalls": {},
+    "dropOpenings": {
+      "v11.75:32.50": "lobby open to the driveway",
+      "v17.25:32.50": "lobby open to the staircase",
+      "v24.50:32.50": "inside the staircase"
+    },
+    "retype": {
+      "h32.50:13.25": { "kind": "door", "tag": "DL", "note": "lift door" }
+    },
+    "partial": [],
+    "addOpenings": [
+      { "o": "h", "c0": 39.0, "c1": 39.5, "s": 19.0, "e": 26.0, "kind": "window", "tag": "WS", "sill_m": 0.75, "head_m": 2.6, "note": "staircase window (assumed)" }
+    ],
+    "fill": {
+      "v1.50:16.50": "column position, wall is continuous",
+      "v1.50:31.50": "column position, wall is continuous"
+    }
+  },
+  "openingSizes_m": {
+    "_about": "Sill and head heights above finished floor. Indian practice: lintel at 7'0\", window sill 3'0\", ventilator sill 5'0\".",
+    "door": { "sill": 0, "head": 2.134 },
+    "opening": { "sill": 0, "head": 2.134 },
+    "grill": { "sill": 0, "head": 2.134 },
+    "window": { "sill": 0.914, "head": 2.134 },
+    "V": { "sill": 1.524, "head": 2.134 },
+    "FG": { "sill": 0.914, "head": 2.134 }
+  }
+}

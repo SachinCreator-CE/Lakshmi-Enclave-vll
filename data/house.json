@@ -1,0 +1,561 @@
+{
+ "_note": "Computed from the drawing for the website. Check every figure with VLL before it is published.",
+ "name": "Lakshmi Enclave",
+ "source": {
+  "drawing": "LAKSHMI ENCLAVE FINAL.dwg",
+  "sheets": [
+   "PROPOSED STILT FLOOR PLAN",
+   "PROPOSED GF+3FLOORS(TYPICAL)"
+  ],
+  "revision": "Revised pair (plot 30'4\" wide). The 2022 title-block sheets in the same file show an older layout with a 30'0\" plot.",
+  "structure": "structure.json: PROPOSED RESIDENTIAL BUILDING (STILT + 3 FLOORS), PRELIMINARY, R0"
+ },
+ "plot": {
+  "width": "30'4\"",
+  "depth_right": "41'0\"",
+  "depth_left": "40'0\"",
+  "area_sqft": 1235.5,
+  "area_m2": 114.8,
+  "polygon_ft": [
+   [
+    0,
+    0
+   ],
+   [
+    30.3333,
+    0
+   ],
+   [
+    30.3333,
+    41
+   ],
+   [
+    -0.3333,
+    40.0092
+   ]
+  ],
+  "road": "Along the front edge (the y = 41 ft side).",
+  "facing": "North",
+  "facing_basis": "The compass on the stilt plan is drawn rotated 180 degrees: N points to the road (bottom of the sheet), E to the left. So the road is on the north side, the kitchen sits in the south-east corner and the large bedroom in the south-west. structure.json says \"up\": \"N\", which does not match the drawing."
+ },
+ "setbacks": {
+  "rear": "1'6\"",
+  "left": "1'6\" at the rear to 1'10\" at the front",
+  "right": "2'0\"",
+  "front": "0'7\" at the left corner to 1'5\" at the right corner"
+ },
+ "footprint": {
+  "width": "26'10\"",
+  "depth": "38'0\"",
+  "area_sqft": 1019.7,
+  "area_m2": 94.7,
+  "ground_coverage_pct": 82.5
+ },
+ "floors": {
+  "description": "Ground floor: stilt parking. First, second and third floors: one flat each. Terrace on top.",
+  "ground_floor": "Stilt parking",
+  "flat_floors": [
+   "First floor",
+   "Second floor",
+   "Third floor"
+  ],
+  "confirmed": "VLL, 2026-12-12: the ground floor is parking; the 1st, 2nd and 3rd floors are flats; the terrace is on top.",
+  "drawing_titles": [
+   "PROPOSED STILT FLOOR PLAN",
+   "PROPOSED GF+3FLOORS(TYPICAL)"
+  ],
+  "drawing_note": "The typical sheet is titled GF+3 FLOORS, but VLL confirmed the ground floor is the stilt parking: the typical plan is used on the 1st, 2nd and 3rd floors.",
+  "structure_title": "PROPOSED RESIDENTIAL BUILDING (STILT + 3 FLOORS)"
+ },
+ "levels_m": {
+  "road": 0,
+  "ground_floor": 0.45,
+  "first_floor": 3.5,
+  "second_floor": 6.55,
+  "third_floor": 9.6,
+  "terrace": 12.65,
+  "headroom_top_assumed": 15.552,
+  "lift_room_top_assumed": 16.452
+ },
+ "floor_to_floor_m": 3.05,
+ "gross_area_sqft": {
+  "per_floor": 1019.7,
+  "ground_floor_parking": 1019.7,
+  "flat_floors": 3059,
+  "headroom": 143.1,
+  "total": 4221.7,
+  "basis": "Outer wall faces. Not a RERA carpet area."
+ },
+ "typical_floor": {
+  "unit": "2 BHK, one flat on each of the first, second and third floors (3 flats)",
+  "used_on": [
+   "First floor",
+   "Second floor",
+   "Third floor"
+  ],
+  "rooms": [
+   {
+    "name": "Hall / living",
+    "drawing_label": "HALL / LIVING",
+    "size": "12'9\" x 15'0\"",
+    "w_ft": 12.75,
+    "d_ft": 15,
+    "area_sqft": 191.3,
+    "label_at_ft": [
+     7.008,
+     23.696
+    ]
+   },
+   {
+    "name": "Bedroom 1",
+    "drawing_label": "BED-ROOM-1",
+    "size": "12'7\" x 14'6\"",
+    "w_ft": 12.58,
+    "d_ft": 14.5,
+    "area_sqft": 182.5,
+    "label_at_ft": [
+     16.619,
+     9.825
+    ]
+   },
+   {
+    "name": "Toilet",
+    "drawing_label": "TOILET",
+    "size": "4'0\" x 6'10\"",
+    "w_ft": 4,
+    "d_ft": 6.83,
+    "area_sqft": 27.3,
+    "label_at_ft": [
+     11.456,
+     4.574
+    ]
+   },
+   {
+    "name": "Lift",
+    "drawing_label": "LIFT",
+    "size": "5'0\" x 4'0\"",
+    "w_ft": 5,
+    "d_ft": 4,
+    "area_sqft": 20,
+    "label_at_ft": [
+     13.238,
+     29.726
+    ]
+   },
+   {
+    "name": "Sit-out",
+    "drawing_label": "SIT-OUT",
+    "size": "9'9\" x 6'0\"",
+    "w_ft": 9.75,
+    "d_ft": 6,
+    "area_sqft": 58.5,
+    "label_at_ft": [
+     4.951,
+     35.693
+    ]
+   },
+   {
+    "name": "Toilet",
+    "drawing_label": "TOILET",
+    "size": "6'9\" x 4'0\"",
+    "w_ft": 6.75,
+    "d_ft": 4,
+    "area_sqft": 27,
+    "label_at_ft": [
+     23.298,
+     28.746
+    ]
+   },
+   {
+    "name": "Pooja",
+    "drawing_label": "POOJA",
+    "size": "4'0\" x 3'0\"",
+    "w_ft": 4,
+    "d_ft": 3,
+    "area_sqft": 12,
+    "label_at_ft": [
+     11.803,
+     10.563
+    ]
+   },
+   {
+    "name": "Kitchen",
+    "drawing_label": "KITCHEN",
+    "size": "8'3\" x 7'4\"",
+    "w_ft": 8.25,
+    "d_ft": 7.33,
+    "area_sqft": 60.5,
+    "label_at_ft": [
+     5.397,
+     8.749
+    ]
+   },
+   {
+    "name": "Utility",
+    "drawing_label": "UTILITY",
+    "size": "8'3\" x 3'0\"",
+    "w_ft": 8.25,
+    "d_ft": 3,
+    "area_sqft": 24.8,
+    "label_at_ft": [
+     4.849,
+     2.593
+    ]
+   },
+   {
+    "name": "Foyer",
+    "drawing_label": "FOYER",
+    "size": "9'9\" x 4'6\"",
+    "w_ft": 9.75,
+    "d_ft": 4.5,
+    "area_sqft": 43.9,
+    "label_at_ft": [
+     6.442,
+     28.892
+    ]
+   },
+   {
+    "name": "Staircase",
+    "drawing_label": "STAIRCASE 6'0\" WIDE",
+    "size": "6'0\" wide",
+    "w_ft": null,
+    "d_ft": null,
+    "area_sqft": null,
+    "label_at_ft": [
+     27.593,
+     34.096
+    ]
+   },
+   {
+    "name": "Bedroom 2",
+    "drawing_label": "BED-ROOM-2",
+    "size": "10'0\" x 11'0\"",
+    "w_ft": 10,
+    "d_ft": 11,
+    "area_sqft": 110,
+    "label_at_ft": [
+     19.02,
+     25.019
+    ]
+   },
+   {
+    "name": "Balcony",
+    "drawing_label": "BALCONY 2'5\"WIDE",
+    "size": "2'5\" wide",
+    "w_ft": null,
+    "d_ft": null,
+    "area_sqft": null,
+    "label_at_ft": [
+     25.679,
+     21.421
+    ]
+   },
+   {
+    "name": "Dress",
+    "drawing_label": "DRESS",
+    "size": "3'0\" x 4'6\"",
+    "w_ft": 3,
+    "d_ft": 4.5,
+    "area_sqft": 13.5,
+    "label_at_ft": [
+     17.811,
+     30.434
+    ]
+   }
+  ],
+  "labelled_room_area_sqft": 751.3,
+  "labelled_room_area_basis": "Sum of the room sizes written on the drawing (excludes lift, staircase and the balcony, which has no length on the drawing). Not a RERA carpet area.",
+  "openings": [
+   {
+    "tag": "D",
+    "kind": "door",
+    "width": "3'0\"",
+    "sill_m": 0,
+    "head_m": 2.134,
+    "count": 1
+   },
+   {
+    "tag": "D",
+    "kind": "door",
+    "width": "3'6\"",
+    "sill_m": 0,
+    "head_m": 2.134,
+    "count": 1
+   },
+   {
+    "tag": "D1",
+    "kind": "door",
+    "width": "2'6\"",
+    "sill_m": 0,
+    "head_m": 2.134,
+    "count": 4
+   },
+   {
+    "tag": "DL",
+    "kind": "door",
+    "width": "3'0\"",
+    "sill_m": 0,
+    "head_m": 2.134,
+    "count": 1
+   },
+   {
+    "tag": "DM",
+    "kind": "door",
+    "width": "4'0\"",
+    "sill_m": 0,
+    "head_m": 2.134,
+    "count": 1
+   },
+   {
+    "tag": "DP",
+    "kind": "door",
+    "width": "3'0\"",
+    "sill_m": 0,
+    "head_m": 2.134,
+    "count": 1
+   },
+   {
+    "tag": "FG",
+    "kind": "window",
+    "width": "8'3\"",
+    "sill_m": 0.914,
+    "head_m": 2.134,
+    "count": 1
+   },
+   {
+    "tag": "FG",
+    "kind": "window",
+    "width": "9'6\"",
+    "sill_m": 0.914,
+    "head_m": 2.134,
+    "count": 1
+   },
+   {
+    "tag": "SS",
+    "kind": "grill",
+    "width": "6'6\"",
+    "sill_m": 0,
+    "head_m": 2.134,
+    "count": 1
+   },
+   {
+    "tag": "V",
+    "kind": "window",
+    "width": "2'0\"",
+    "sill_m": 1.524,
+    "head_m": 2.134,
+    "count": 2
+   },
+   {
+    "tag": "W",
+    "kind": "window",
+    "width": "6'0\"",
+    "sill_m": 0.914,
+    "head_m": 2.134,
+    "count": 1
+   },
+   {
+    "tag": "W1",
+    "kind": "window",
+    "width": "4'0\"",
+    "sill_m": 0.914,
+    "head_m": 2.134,
+    "count": 2
+   },
+   {
+    "tag": "W2",
+    "kind": "window",
+    "width": "3'0\"",
+    "sill_m": 0.914,
+    "head_m": 2.134,
+    "count": 1
+   },
+   {
+    "tag": "W3",
+    "kind": "window",
+    "width": "3'0\"",
+    "sill_m": 0.914,
+    "head_m": 2.134,
+    "count": 1
+   },
+   {
+    "tag": "W4",
+    "kind": "window",
+    "width": "3'6\"",
+    "sill_m": 0.914,
+    "head_m": 2.134,
+    "count": 1
+   },
+   {
+    "tag": "WL",
+    "kind": "window",
+    "width": "3'0\"",
+    "sill_m": 0.914,
+    "head_m": 2.134,
+    "count": 1,
+    "assumed": true
+   },
+   {
+    "tag": "WS",
+    "kind": "window",
+    "width": "7'0\"",
+    "sill_m": 0.75,
+    "head_m": 2.6,
+    "count": 1,
+    "assumed": true
+   }
+  ]
+ },
+ "ground_floor": {
+  "use": "Stilt parking",
+  "car_parks": 4,
+  "rooms": [
+   {
+    "name": "Lift",
+    "drawing_label": "LIFT",
+    "size": "5'0\" x 4'0\"",
+    "w_ft": 5,
+    "d_ft": 4,
+    "area_sqft": 20,
+    "label_at_ft": [
+     13.245,
+     29.726
+    ]
+   },
+   {
+    "name": "Staircase",
+    "drawing_label": "STAIRCASE 6'0\" WIDE",
+    "size": "6'0\" wide",
+    "w_ft": null,
+    "d_ft": null,
+    "area_sqft": null,
+    "label_at_ft": [
+     27.6,
+     34.096
+    ]
+   },
+   {
+    "name": "Car park 1",
+    "drawing_label": "CAR PARK - 1",
+    "size": "13'7\" x 8'9\"",
+    "w_ft": 13.58,
+    "d_ft": 8.75,
+    "area_sqft": 118.9,
+    "label_at_ft": [
+     18.874,
+     4.721
+    ]
+   },
+   {
+    "name": "Car park 2",
+    "drawing_label": "CAR PARK -2",
+    "size": "13'7\" x 8'6\"",
+    "w_ft": 13.58,
+    "d_ft": 8.5,
+    "area_sqft": 115.5,
+    "label_at_ft": [
+     18.874,
+     13.471
+    ]
+   },
+   {
+    "name": "Car park 3",
+    "drawing_label": "CAR PARK -3",
+    "size": "13'7\" x 8'9\"",
+    "w_ft": 13.58,
+    "d_ft": 8.75,
+    "area_sqft": 118.9,
+    "label_at_ft": [
+     18.874,
+     21.971
+    ]
+   },
+   {
+    "name": "Car park 4",
+    "drawing_label": "CAR PARK -4",
+    "size": "8'6\" x 13'7\"",
+    "w_ft": 8.5,
+    "d_ft": 13.58,
+    "area_sqft": 115.5,
+    "label_at_ft": [
+     3.823,
+     6.171
+    ]
+   },
+   {
+    "name": "Store / washing machine",
+    "drawing_label": "STORE/WM ROOM",
+    "size": "6'9\" x 4'0\"",
+    "w_ft": 6.75,
+    "d_ft": 4,
+    "area_sqft": 27,
+    "label_at_ft": [
+     18.776,
+     31.014
+    ]
+   },
+   {
+    "name": "Toilet",
+    "drawing_label": "TOILET",
+    "size": "3' x 4'0\"",
+    "w_ft": 3,
+    "d_ft": 4,
+    "area_sqft": 12,
+    "label_at_ft": [
+     24.934,
+     29.942
+    ]
+   }
+  ],
+  "openings": [
+   {
+    "tag": "D",
+    "kind": "door",
+    "width": "3'0\"",
+    "sill_m": 0,
+    "head_m": 2.134,
+    "count": 1
+   },
+   {
+    "tag": "D1",
+    "kind": "door",
+    "width": "3'0\"",
+    "sill_m": 0,
+    "head_m": 2.134,
+    "count": 1
+   },
+   {
+    "tag": "DL",
+    "kind": "door",
+    "width": "3'0\"",
+    "sill_m": 0,
+    "head_m": 2.134,
+    "count": 1
+   },
+   {
+    "tag": "WS",
+    "kind": "window",
+    "width": "7'0\"",
+    "sill_m": 0.75,
+    "head_m": 2.6,
+    "count": 1,
+    "assumed": true
+   }
+  ]
+ },
+ "structure": {
+  "columns": 12,
+  "concrete": "M25",
+  "steel": "Fe415",
+  "footings": "Isolated footings F1-F3, combined footings CF1 (lift pit) and CF2 x2",
+  "slab_mm": 152,
+  "beams": "Mostly 8\" x 18\" and 6\" x 18\""
+ },
+ "assumptions": [
+  "Front wall: a lift-lobby window (WL) and a staircase window (WS) are assumed; the drawing shows the front wall plain.",
+  "Ground floor (parking): the lift lobby has no wall on the driveway side (as drawn), so people and cars share the one front gate.",
+  "FG is read as a fabricated (MS) grill over a 3'0\" sill.",
+  "Sill and lintel heights follow common practice: window sill 3'0\", ventilator sill 5'0\", lintel 7'0\".",
+  "Headroom (2.75 m) and lift room (3.65 m) heights are assumed."
+ ]
+}
