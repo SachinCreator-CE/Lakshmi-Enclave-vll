@@ -102,8 +102,8 @@
 </div>
 <aside id="drawer" class="orbit-only" aria-label="Plans from the DWG">
   <nav>
-    <button data-plan="typical" aria-pressed="true">1st to 3rd floor</button>
-    <button data-plan="stilt" aria-pressed="false">Ground floor (parking)</button>
+    <button data-plan="typical" aria-pressed="true">Ground to 3rd floor</button>
+    <button data-plan="stilt" aria-pressed="false">Stilt (parking)</button>
     <span>Road at the bottom</span>
   </nav>
   <div id="planBox"></div>
@@ -175,7 +175,7 @@ scene.add(floorPlane);
 const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 600);
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.495; controls.minDistance = 4; controls.maxDistance = 120;
-const HOME = { pos: new THREE.Vector3(center.x - 19, 17, center.z + 33), target: new THREE.Vector3(center.x, 6.2, center.z) };
+const HOME = { pos: new THREE.Vector3(center.x - 21, 20.5, center.z + 37), target: new THREE.Vector3(center.x, 8.6, center.z) };
 function home() { camera.position.copy(HOME.pos); controls.target.copy(HOME.target); controls.update(); }
 home();
 function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); labels.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }

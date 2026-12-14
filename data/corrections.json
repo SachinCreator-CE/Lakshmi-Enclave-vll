@@ -29,11 +29,11 @@
       "v11.75:32.50": { "kind": "grill", "tag": "SS", "note": "S.S. safety grill between lift lobby and sit-out" }
     },
     "partial": [
-      { "wall": "h39.00:2.00", "s": 2.0, "e": 11.75, "height_m": 0.9, "rail": true, "note": "sit-out parapet with steel rail" }
+      { "wall": "h39.00:2.00", "s": 2.0, "e": 11.75, "height_m": 0.3, "head_m": 2.45, "rail": "glass", "note": "sit-out front: 0.3 m upstand with a glass railing, open up to a downstand under the eyebrow (as built, from photos 2026-12-14)" }
     ],
     "addOpenings": [
-      { "o": "h", "c0": 39.0, "c1": 39.5, "s": 13.25, "e": 16.25, "kind": "window", "tag": "WL", "note": "lift lobby window (assumed, front wall is plain in the drawing)" },
-      { "o": "h", "c0": 39.0, "c1": 39.5, "s": 19.0, "e": 26.0, "kind": "window", "tag": "WS", "sill_m": 0.75, "head_m": 2.6, "note": "staircase window (assumed)" }
+      { "o": "h", "c0": 39.0, "c1": 39.5, "s": 13.375, "e": 17.125, "kind": "window", "tag": "WL", "sill_m": 0.3, "head_m": 2.4, "source": "photos 2026-12-14", "note": "lift lobby window with six bars, no glass; the front wall is plain in the drawing" },
+      { "o": "h", "c0": 39.0, "c1": 39.5, "s": 19.475, "e": 22.225, "kind": "window", "tag": "WS", "sill_m": 0.02, "head_m": 1.32, "source": "photos 2026-12-14", "note": "staircase window, white uPVC in a brown box surround" }
     ],
     "fill": {}
   },
@@ -49,7 +49,7 @@
     },
     "partial": [],
     "addOpenings": [
-      { "o": "h", "c0": 39.0, "c1": 39.5, "s": 19.0, "e": 26.0, "kind": "window", "tag": "WS", "sill_m": 0.75, "head_m": 2.6, "note": "staircase window (assumed)" }
+      { "o": "h", "c0": 39.0, "c1": 39.5, "s": 12.25, "e": 17.25, "kind": "opening", "tag": null, "sill_m": 0, "head_m": 2.05, "source": "photos 2026-12-14", "note": "lift lobby open to the front, reached through the wicket gate; the drawing shows a wall" }
     ],
     "fill": {
       "v1.50:16.50": "column position, wall is continuous",

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="lk-plan lk-plan--stilt" viewBox="-56.9 -65 492.4 632.5" width="985" height="1265" role="img" aria-labelledby="lk-stilt-title"><title id="lk-stilt-title">Lakshmi Enclave, ground floor plan (stilt parking)</title><style>
+<svg xmlns="http://www.w3.org/2000/svg" class="lk-plan lk-plan--stilt" viewBox="-56.9 -65 492.4 632.5" width="985" height="1265" role="img" aria-labelledby="lk-stilt-title"><title id="lk-stilt-title">Lakshmi Enclave, stilt floor plan (parking)</title><style>
 .lk-plan{--plan-ink:#1f2124;--plan-poche:#1f2124;--plan-soft:#8c9097;--plan-accent:#b5542c;--plan-paper:#fff;--plan-font:"Anek Latin","Inter","Helvetica Neue",Arial,sans-serif}
 .lk-plan path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .lk-plan .poche path{fill:var(--plan-poche);stroke:none}

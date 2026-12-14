@@ -1,13 +1,13 @@
 // Write data/house.json: the facts a web page needs about Lakshmi Enclave (plot, setbacks, footprint, levels,
 // rooms and sizes, window and door schedule), from the DWG extraction (house.raw.json + corrections.json)
-// and the structural design (structure.json). Usage: node house-data.mjs [--floors=3]
+// and the structural design (structure.json). Usage: node house-data.mjs [--floors=4]   (floors of flats above the stilt)
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { planFloor } from './lib/plan.mjs';
 
 const here = p => fileURLToPath(new URL(p, import.meta.url));
 const arg = n => (process.argv.find(a => a.startsWith(`--${n}=`)) || '').split('=')[1];
-const FLOORS = Number(arg('floors') ?? 3);
+const FLOORS = Number(arg('floors') ?? 4);
 const RAW = JSON.parse(readFileSync(here('../data/house.raw.json'), 'utf8'));
 const COR = JSON.parse(readFileSync(here('../data/corrections.json'), 'utf8'));
 const STR = JSON.parse(readFileSync(here('../data/structure.json'), 'utf8'));
@@ -34,7 +34,7 @@ function schedule(plan) {
     if (op.kind === 'opening') continue;
     const tag = op.tag || (op.kind === 'window' ? 'W (untagged)' : op.kind === 'door' ? 'D (untagged)' : op.kind);
     const width = ftIn(op.e - op.s), k = `${tag}|${width}`;
-    S[k] ??= { tag, kind: op.kind, width, sill_m: op.sill, head_m: op.head, count: 0, assumed: op.via === 'add' || undefined };
+    S[k] ??= { tag, kind: op.kind, width, sill_m: op.sill, head_m: op.head, count: 0, not_in_drawing: op.via === 'add' ? op.source ?? 'assumed' : undefined };
     S[k].count++;
   }
   return Object.values(S).sort((a, b) => a.tag.localeCompare(b.tag) || a.width.localeCompare(b.width));
@@ -49,11 +49,11 @@ const plotArea = polyArea(PLOT), fpW = OUT.x1 - OUT.x0, fpD = OUT.y1 - OUT.y0, f
 
 const PLINTH = STR.levels.plinth, FH = STR.levels.floor_heights[0];
 const base = k => r3(PLINTH + k * FH);
-// The ground floor is the stilt parking; the flats are on the floors above it (confirmed by VLL).
+// Stilt parking at the bottom, then one flat on each of the ground, first, second and third floors (VLL, 2026-12-14).
 const ORD = ['ground', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh'];
-const flatFloors = ORD.slice(1, FLOORS + 1), listJoin = a => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0]);
-const levels = { road: 0, ground_floor: base(0) };
-for (let k = 1; k <= FLOORS; k++) levels[`${ORD[k]}_floor`] = base(k);
+const flatFloors = ORD.slice(0, FLOORS), listJoin = a => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0]);
+const levels = { road: 0, stilt: base(0) };
+for (let k = 1; k <= FLOORS; k++) levels[`${ORD[k - 1]}_floor`] = base(k);
 levels.terrace = base(FLOORS + 1);
 levels.headroom_top_assumed = r3(base(FLOORS + 1) + 2.75 + 0.152);
 levels.lift_room_top_assumed = r3(base(FLOORS + 1) + 3.65 + 0.152);
@@ -87,17 +87,17 @@ const house = {
   },
   footprint: { width: ftIn(fpW), depth: ftIn(fpD), area_sqft: r1(fpA), area_m2: r1(fpA * SQM), ground_coverage_pct: r1(100 * fpA / plotArea) },
   floors: {
-    description: `Ground floor: stilt parking. ${listJoin(flatFloors).replace(/^./, c => c.toUpperCase())} floors: one flat each. Terrace on top.`,
-    ground_floor: 'Stilt parking',
+    description: `Stilt floor: parking. ${listJoin(flatFloors).replace(/^./, c => c.toUpperCase())} floors: one flat each. Terrace on top.`,
+    stilt: 'Parking',
     flat_floors: flatFloors.map(f => `${f[0].toUpperCase()}${f.slice(1)} floor`),
-    confirmed: 'VLL, 2026-12-12: the ground floor is parking; the 1st, 2nd and 3rd floors are flats; the terrace is on top.',
+    confirmed: 'VLL, 2026-12-14: stilt parking, then flats on the ground, first, second and third floors (G+3, 4 flats), terrace on top. This corrects the 2026-12-12 note (parking on the ground floor, flats on the 1st to 3rd floors only).',
     drawing_titles: ['PROPOSED STILT FLOOR PLAN', 'PROPOSED GF+3FLOORS(TYPICAL)'],
-    drawing_note: 'The typical sheet is titled GF+3 FLOORS, but VLL confirmed the ground floor is the stilt parking: the typical plan is used on the 1st, 2nd and 3rd floors.',
+    drawing_note: 'The drawing titles agree: the stilt sheet is the parking floor, and the typical sheet (GF+3 FLOORS) is used on the ground, first, second and third floors.',
     structure_title: STR.title_block.project,
   },
   levels_m: levels,
   floor_to_floor_m: FH,
-  gross_area_sqft: { per_floor: r1(fpA), ground_floor_parking: r1(fpA), flat_floors: r1(fpA * FLOORS), headroom: r1(headroomSqft), total: r1(fpA * (FLOORS + 1) + headroomSqft), basis: 'Outer wall faces. Not a RERA carpet area.' },
+  gross_area_sqft: { per_floor: r1(fpA), stilt_parking: r1(fpA), flat_floors: r1(fpA * FLOORS), headroom: r1(headroomSqft), total: r1(fpA * (FLOORS + 1) + headroomSqft), basis: 'Outer wall faces. Not a RERA carpet area.' },
   typical_floor: {
     unit: `${tRooms.filter(r => /^Bedroom/.test(r.name)).length} BHK, one flat on each of the ${listJoin(flatFloors)} floors (${FLOORS} flats)`,
     used_on: flatFloors.map(f => `${f[0].toUpperCase()}${f.slice(1)} floor`),
@@ -106,8 +106,8 @@ const house = {
     labelled_room_area_basis: 'Sum of the room sizes written on the drawing (excludes lift, staircase and the balcony, which has no length on the drawing). Not a RERA carpet area.',
     openings: schedule(typical),
   },
-  ground_floor: {
-    use: 'Stilt parking',
+  stilt_floor: {
+    use: 'Parking',
     car_parks: sRooms.filter(r => /^Car park/.test(r.name)).length,
     rooms: sRooms,
     openings: schedule(stilt),
@@ -117,9 +117,15 @@ const house = {
     footings: 'Isolated footings F1-F3, combined footings CF1 (lift pit) and CF2 x2',
     slab_mm: 152, beams: 'Mostly 8" x 18" and 6" x 18"',
   },
+  as_built: [
+    'The front is not on the drawing (it shows the front wall plain). It follows VLL\'s photos of the finished building (2026-12-14), with sizes measured off the photos:',
+    'Sit-out fronts: 0.3 m upstand with a glass railing (steel posts and handrail), a brown eyebrow above, a false ceiling with three downlights, a timber louvre screen at the front of the side opening. Stone mosaic on the back wall of every sit-out (seen on the ground floor; VLL asked for it on all floors, 2026-12-14).',
+    'Lift lobby: a window with six bare steel bars on every flat floor and on the headroom (WL). Staircase: white uPVC windows in brown box surrounds (WS).',
+    'Grooved cladding up the right of the front, from the ground to the headroom top. No floor bands or sunshades on the front. Brown copings on the parapet, headroom and lift room.',
+    'Stilt floor: the parking entrance and the lift lobby both open to the front under a beige band with the name in gold letters. Brown slatted car gate, and a wicket gate with two steps up from the footpath into the lobby.',
+  ],
   assumptions: [
-    'Front wall: a lift-lobby window (WL) and a staircase window (WS) are assumed; the drawing shows the front wall plain.',
-    'Ground floor (parking): the lift lobby has no wall on the driveway side (as drawn), so people and cars share the one front gate.',
+    'Stilt floor: the lift lobby is also open to the parking on its left (as drawn).',
     'FG is read as a fabricated (MS) grill over a 3\'0" sill.',
     'Sill and lintel heights follow common practice: window sill 3\'0", ventilator sill 5\'0", lintel 7\'0".',
     'Headroom (2.75 m) and lift room (3.65 m) heights are assumed.',
@@ -130,5 +136,5 @@ writeFileSync(OUTFILE, JSON.stringify(house, null, 1));
 console.log(`plot ${house.plot.width} x ${house.plot.depth_right}/${house.plot.depth_left} = ${house.plot.area_sqft} sq ft; footprint ${house.footprint.width} x ${house.footprint.depth} = ${house.footprint.area_sqft} sq ft (${house.footprint.ground_coverage_pct}%)`);
 console.log(`setbacks: rear ${house.setbacks.rear}, left ${house.setbacks.left}, right ${house.setbacks.right}, front ${house.setbacks.front}`);
 console.log(`typical: ${house.typical_floor.unit}, ${tRooms.length} labels, labelled rooms ${house.typical_floor.labelled_room_area_sqft} sq ft; openings ${house.typical_floor.openings.map(o => `${o.tag} ${o.width} x${o.count}`).join(', ')}`);
-console.log(`ground floor: ${house.ground_floor.car_parks} car parks; openings ${house.ground_floor.openings.map(o => `${o.tag} ${o.width} x${o.count}`).join(', ')}`);
+console.log(`stilt floor: ${house.stilt_floor.car_parks} car parks; openings ${house.stilt_floor.openings.map(o => `${o.tag} ${o.width} x${o.count}`).join(', ')}`);
 console.log(`levels: ${JSON.stringify(levels)}`);

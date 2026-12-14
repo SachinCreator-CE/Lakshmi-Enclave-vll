@@ -52,43 +52,46 @@
   "ground_coverage_pct": 82.5
  },
  "floors": {
-  "description": "Ground floor: stilt parking. First, second and third floors: one flat each. Terrace on top.",
-  "ground_floor": "Stilt parking",
+  "description": "Stilt floor: parking. Ground, first, second and third floors: one flat each. Terrace on top.",
+  "stilt": "Parking",
   "flat_floors": [
+   "Ground floor",
    "First floor",
    "Second floor",
    "Third floor"
   ],
-  "confirmed": "VLL, 2026-12-12: the ground floor is parking; the 1st, 2nd and 3rd floors are flats; the terrace is on top.",
+  "confirmed": "VLL, 2026-12-14: stilt parking, then flats on the ground, first, second and third floors (G+3, 4 flats), terrace on top. This corrects the 2026-12-12 note (parking on the ground floor, flats on the 1st to 3rd floors only).",
   "drawing_titles": [
    "PROPOSED STILT FLOOR PLAN",
    "PROPOSED GF+3FLOORS(TYPICAL)"
   ],
-  "drawing_note": "The typical sheet is titled GF+3 FLOORS, but VLL confirmed the ground floor is the stilt parking: the typical plan is used on the 1st, 2nd and 3rd floors.",
+  "drawing_note": "The drawing titles agree: the stilt sheet is the parking floor, and the typical sheet (GF+3 FLOORS) is used on the ground, first, second and third floors.",
   "structure_title": "PROPOSED RESIDENTIAL BUILDING (STILT + 3 FLOORS)"
  },
  "levels_m": {
   "road": 0,
-  "ground_floor": 0.45,
-  "first_floor": 3.5,
-  "second_floor": 6.55,
-  "third_floor": 9.6,
-  "terrace": 12.65,
-  "headroom_top_assumed": 15.552,
-  "lift_room_top_assumed": 16.452
+  "stilt": 0.45,
+  "ground_floor": 3.5,
+  "first_floor": 6.55,
+  "second_floor": 9.6,
+  "third_floor": 12.65,
+  "terrace": 15.7,
+  "headroom_top_assumed": 18.602,
+  "lift_room_top_assumed": 19.502
  },
  "floor_to_floor_m": 3.05,
  "gross_area_sqft": {
   "per_floor": 1019.7,
-  "ground_floor_parking": 1019.7,
-  "flat_floors": 3059,
+  "stilt_parking": 1019.7,
+  "flat_floors": 4078.7,
   "headroom": 143.1,
-  "total": 4221.7,
+  "total": 5241.4,
   "basis": "Outer wall faces. Not a RERA carpet area."
  },
  "typical_floor": {
-  "unit": "2 BHK, one flat on each of the first, second and third floors (3 flats)",
+  "unit": "2 BHK, one flat on each of the ground, first, second and third floors (4 flats)",
   "used_on": [
+   "Ground floor",
    "First floor",
    "Second floor",
    "Third floor"
@@ -389,25 +392,25 @@
    {
     "tag": "WL",
     "kind": "window",
-    "width": "3'0\"",
-    "sill_m": 0.914,
-    "head_m": 2.134,
+    "width": "3'9\"",
+    "sill_m": 0.3,
+    "head_m": 2.4,
     "count": 1,
-    "assumed": true
+    "not_in_drawing": "photos 2026-12-14"
    },
    {
     "tag": "WS",
     "kind": "window",
-    "width": "7'0\"",
-    "sill_m": 0.75,
-    "head_m": 2.6,
+    "width": "2'9\"",
+    "sill_m": 0.02,
+    "head_m": 1.32,
     "count": 1,
-    "assumed": true
+    "not_in_drawing": "photos 2026-12-14"
    }
   ]
  },
- "ground_floor": {
-  "use": "Stilt parking",
+ "stilt_floor": {
+  "use": "Parking",
   "car_parks": 4,
   "rooms": [
    {
@@ -531,15 +534,6 @@
     "sill_m": 0,
     "head_m": 2.134,
     "count": 1
-   },
-   {
-    "tag": "WS",
-    "kind": "window",
-    "width": "7'0\"",
-    "sill_m": 0.75,
-    "head_m": 2.6,
-    "count": 1,
-    "assumed": true
    }
   ]
  },
@@ -551,9 +545,15 @@
   "slab_mm": 152,
   "beams": "Mostly 8\" x 18\" and 6\" x 18\""
  },
+ "as_built": [
+  "The front is not on the drawing (it shows the front wall plain). It follows VLL's photos of the finished building (2026-12-14), with sizes measured off the photos:",
+  "Sit-out fronts: 0.3 m upstand with a glass railing (steel posts and handrail), a brown eyebrow above, a false ceiling with three downlights, a timber louvre screen at the front of the side opening. Stone mosaic on the back wall of every sit-out (seen on the ground floor; VLL asked for it on all floors, 2026-12-14).",
+  "Lift lobby: a window with six bare steel bars on every flat floor and on the headroom (WL). Staircase: white uPVC windows in brown box surrounds (WS).",
+  "Grooved cladding up the right of the front, from the ground to the headroom top. No floor bands or sunshades on the front. Brown copings on the parapet, headroom and lift room.",
+  "Stilt floor: the parking entrance and the lift lobby both open to the front under a beige band with the name in gold letters. Brown slatted car gate, and a wicket gate with two steps up from the footpath into the lobby."
+ ],
  "assumptions": [
-  "Front wall: a lift-lobby window (WL) and a staircase window (WS) are assumed; the drawing shows the front wall plain.",
-  "Ground floor (parking): the lift lobby has no wall on the driveway side (as drawn), so people and cars share the one front gate.",
+  "Stilt floor: the lift lobby is also open to the parking on its left (as drawn).",
   "FG is read as a fabricated (MS) grill over a 3'0\" sill.",
   "Sill and lintel heights follow common practice: window sill 3'0\", ventilator sill 5'0\", lintel 7'0\".",
   "Headroom (2.75 m) and lift room (3.65 m) heights are assumed."
