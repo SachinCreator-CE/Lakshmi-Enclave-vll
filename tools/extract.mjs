@@ -9,6 +9,8 @@ const db = await loadDwg(FILE);
 const TH = [0.5, 1 / 3]; // 6" and 4" walls, in feet
 const tol = 0.035;
 const r3 = v => Math.round(v * 1000) / 1000;
+// A door swing arc as the circle through its first, middle and last points: centre = hinge, radius = leaf, plus both ends.
+const arcOf = P => { const a = P[0], b = P[P.length >> 1], c = P[P.length - 1], q = p => p[0] ** 2 + p[1] ** 2; const d = 2 * (a[0] * (b[1] - c[1]) + b[0] * (c[1] - a[1]) + c[0] * (a[1] - b[1])); if (Math.abs(d) < 1e-9) return null; const x = (q(a) * (b[1] - c[1]) + q(b) * (c[1] - a[1]) + q(c) * (a[1] - b[1])) / d, y = (q(a) * (c[0] - b[0]) + q(b) * (a[0] - c[0]) + q(c) * (b[0] - a[0])) / d; return { c: [r3(x), r3(y)], r: r3(Math.hypot(a[0] - x, a[1] - y)), ends: [a.map(r3), c.map(r3)] }; };
 const result = { units: 'ft', axes: 'x right, y from rear plot edge toward road', source: FILE.split('/').pop(), plot: { polygon: [[0, 0], [30.3333, 0], [30.3333, 41], [-0.3333, 40.0]] }, floors: {} };
 for (const [name, R] of Object.entries(REG)) {
   const T = ([x, y]) => [(x - R.origin[0]) / 12, (R.origin[1] - y) / 12];
@@ -122,7 +124,7 @@ for (const [name, R] of Object.entries(REG)) {
   }
   const rooms = labels.filter(l => /\d+'\d*"? ?[xX] ?\d+'/.test(l.text) || /(CAR PARK|BALCONY|STAIRCASE)/.test(l.text)).map(l => { const m = l.text.match(/^(.*?)\s*(\d+'\s*\d*"?)\s*[xX]\s*(\d+'\s*\d*"?)/); return { name: (m ? m[1] : l.text).trim(), size: m ? `${m[2].replace(/\s/g, '')} x ${m[3].replace(/\s/g, '')}` : null, x: l.x, y: l.y }; });
   const R2 = o => ({ ...o, c0: r3(o.c0), c1: r3(o.c1), s: r3(o.s), e: r3(o.e) });
-  result.floors[name] = { walls: bands.map(b => ({ id: b.id, o: b.o, c0: r3(b.c0), c1: r3(b.c1), s: r3(b.s), e: r3(b.e), t: r3(b.t) })), openings: openings.map(R2), rooms, tags, arcs: arcs.length };
+  result.floors[name] = { walls: bands.map(b => ({ id: b.id, o: b.o, c0: r3(b.c0), c1: r3(b.c1), s: r3(b.s), e: r3(b.e), t: r3(b.t) })), openings: openings.map(R2), rooms, tags, arcs: arcs.map(arcOf).filter(Boolean) };
   console.log(name, 'lines', lines.length, 'walls', bands.length, 'openings', openings.length, JSON.stringify(openings.reduce((m, o) => (m[o.kind] = (m[o.kind] || 0) + 1, m), {})), 'rooms', rooms.length, 'tags', tags.length);
 }
 writeFileSync(OUT, JSON.stringify(result, null, 1));

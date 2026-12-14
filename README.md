@@ -8,17 +8,18 @@ Open `preview.html` to check everything (see "Preview" below).
 
 | File | What it is |
 | --- | --- |
-| `data/house.raw.json` | Walls, openings, room labels and tags read from the two plans in the DWG (feet). |
+| `data/house.raw.json` | Walls, openings, door swings, room labels and tags read from the two plans in the DWG (feet). |
 | `data/corrections.json` | Hand fixes on top of the raw read: things the reader got wrong, and the few things the drawing does not show (marked as assumed). |
 | `data/structure.json` | Structural layout: grid, columns, footings, beams, slab, levels. |
 | `data/house.json` | House facts for the site: plot, setbacks, footprint, areas, rooms, door and window schedule, levels, facing. |
 | `plans/typical-floor.svg`, `plans/stilt-floor.svg` | Clean web plans of the 1st to 3rd floors and the ground floor (parking), with a draw-on animation (`class="draw"`). Road at the bottom. |
 | `plans/plans.js` | The same SVGs as `window.LAKSHMI_PLANS`, for the preview. |
-| `model/lakshmi-enclave.meshopt.glb` | The 3D model for the website (140 KB, meshopt-compressed). |
-| `model/lakshmi-enclave.glb` | The same model uncompressed (900 KB), for Blender or other tools. |
-| `model/lakshmi-enclave.meta.json` | Stages, levels, room label positions and the list of assumed parts. |
+| `model/lakshmi-enclave.meshopt.glb` | The 3D model for the website (145 KB, meshopt-compressed). |
+| `model/lakshmi-enclave.glb` | The same model uncompressed (905 KB), for Blender or other tools. |
+| `model/lakshmi-enclave.meta.json` | Stages, levels, room label positions, start points for walking inside, and the list of assumed parts. |
 | `model/lakshmi-enclave.glb.js` | Model and meta as scripts, for the preview. |
-| `preview.html` | A page to check the model and plans. |
+| `preview.html` | A page to check the model and plans, and to walk through the building. |
+| `walk.js` | Walking inside, for `preview.html`. |
 | `tools/` | The scripts that make all of the above. |
 
 ## The house, as drawn
@@ -49,7 +50,7 @@ The model is built in 12 stages, each a group node with `extras.stage` and `extr
 8. Headroom and lift room
 9. Block walls
 10. Floor bands, sunshades, railings and water tank
-11. Windows, doors and grills
+11. Floors, windows, doors and grills
 12. Paving, compound wall, gate and trees
 
 Each stage holds parts (`frame-L1`, `masonry-L2`, `glazing-L3` and so on; `extras.level` is 0 for the ground floor, 1 to 3 for the flats). Footings, columns and beams come from `structure.json`. Walls, doors and windows come from the drawing.
@@ -67,6 +68,9 @@ These are in the model only; the SVG plans show the drawing as drawn.
 - Compound wall 1.5 m (1.2 m at the front), one car gate at the front left, footpath, road and trees.
 - FG on the drawing is read as a fabricated grill.
 - Door heads at 7'0", window sills at 3'0", ventilator sills at 5'0".
+- Doors stand open the way the plan draws their swing, so you can walk through. The lift door has no swing and stays shut. The flat's safety grill is folded open, the gate is slid open and the terrace door is open.
+- Tiled floors in the flats; the parking floor is paved over the plinth beams.
+- No furniture: the drawing's furniture is loose lines, not blocks, so the rooms are shown empty.
 
 ## Still to check with VLL
 
@@ -101,6 +105,24 @@ Run that from this folder, then open <http://localhost:8765/preview.html>. It ne
 - Blueprint switches to a line drawing.
 - Cut at shows one floor from above with the room names.
 - Plans opens the SVGs.
+- Walk inside puts you at eye height (1.6 m) in the first floor lift lobby, facing the flat's main door. Open `preview.html#walk` to start there directly.
+
+### Walking inside
+
+| To | On a computer | On a phone |
+| --- | --- | --- |
+| Look around | Drag | Drag |
+| Walk | W A S D or the arrow keys (Shift to run) | The round pad: up and down walk, left and right turn |
+| Turn | Left and right arrows, or Q and E | The pad |
+| Walk to a spot | Click the floor (a ring shows where) | Tap the floor |
+| Jump somewhere | Click the map, or pick a place in Go to | The same |
+| Leave | Esc or Exit walk | Exit walk |
+
+- You can walk from the street through the gate, up the ramp into the parking, up the stairs to every floor and out onto the terrace.
+- Walls, railings, parapets, door leaves and glass stop you. You step up stairs and kerbs, but you can't step off a drop more than half a metre.
+- Room names show when you can see them. The line under the title names the floor and the room you are in.
+- While walking, the soffits and beams show as white plaster and the stairs as granite. Leaving puts the model back as it was.
+- Go to has the street, the parking, the lobby of each flat floor, the first floor living room and the terrace. They come from `walk.spots` in the meta.
 
 ## Licence note
 

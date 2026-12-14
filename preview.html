@@ -47,6 +47,30 @@
   #planBox { flex: 1; overflow: auto; padding: 10px; display: grid; place-items: center; }
   #planBox svg { width: 100%; height: auto; max-height: 100%; }
   @media (max-width: 640px) { header { max-width: calc(100vw - 36px); } header h1 { font-size: 17px; } #tools { top: auto; bottom: 112px; left: 14px; right: 14px; justify-content: center; max-width: none; } #drawer { top: 84px; bottom: 170px; } }
+
+  /* walk inside */
+  #walkBtn { background: var(--accent); border-color: var(--accent); color: #fff; }
+  body:not(.walking) .walk-only, body.walking .orbit-only { display: none !important; }
+  body.walking #view { cursor: grab; }
+  body.walking #view.grabbing { cursor: grabbing; }
+  body.walking .room { font-size: 13px; }
+  #walkWhere { margin: 3px 0 0; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); text-shadow: 0 0 4px var(--paper); }
+  #walkBar { top: 14px; right: 14px; }
+  #mini { position: fixed; right: 14px; bottom: 14px; width: 200px; padding: 6px 6px 3px; background: rgba(255, 255, 255, 0.94); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12); cursor: crosshair; }
+  #mini.off { display: none !important; }
+  #miniPlan svg { display: block; width: 100%; height: auto; }
+  #miniPlan .dims, #miniPlan .labels, #miniPlan .beams { display: none; }
+  #mini.above #miniPlan svg > g:not(.me) { opacity: 0.35; }
+  #miniCap { display: block; font-size: 11px; color: #6d7076; text-align: center; }
+  #joy { position: fixed; left: 22px; bottom: 24px; width: 128px; height: 128px; border-radius: 50%; background: rgba(250, 248, 244, 0.6); border: 1px solid rgba(31, 33, 36, 0.2); backdrop-filter: blur(4px); touch-action: none; }
+  #joyKnob { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: #1f2124; opacity: 0.72; pointer-events: none; }
+  @media (hover: hover) and (pointer: fine) { #joy { display: none !important; } }
+  #walkHint { position: fixed; left: 50%; bottom: 22px; max-width: min(640px, calc(100vw - 28px)); transform: translate(-50%, 8px); padding: 8px 14px; border-radius: 18px; background: rgba(31, 33, 36, 0.84); color: #fff; font-size: 13px; text-align: center; opacity: 0; transition: opacity 0.35s, transform 0.35s; pointer-events: none; }
+  #walkHint.on { opacity: 1; transform: translate(-50%, 0); }
+  #fade { position: fixed; inset: 0; background: var(--paper); opacity: 0; pointer-events: none; transition: opacity 0.18s; }
+  #fade.on { opacity: 1; }
+  @media (max-width: 640px) { #walkBar { top: 66px; left: 14px; right: 14px; justify-content: center; } #mini { width: 124px; } #walkHint { bottom: 168px; } }
+  @media (prefers-reduced-motion: reduce) { #walkHint, #fade { transition: none; } }
 </style>
 </head>
 <body>
@@ -54,10 +78,12 @@
 <div id="labels" aria-hidden="true"></div>
 <header>
   <h1>Lakshmi Enclave</h1>
-  <p id="sub">Built from the DWG. Drag to orbit, scroll to zoom.</p>
+  <p id="sub" class="orbit-only">Built from the DWG. Drag to orbit, scroll to zoom.</p>
+  <p id="walkWhere" class="walk-only" aria-live="polite"></p>
 </header>
 <div id="status" role="status">Loading the model…</div>
-<div id="tools" class="bar" role="toolbar" aria-label="View">
+<div id="tools" class="bar orbit-only" role="toolbar" aria-label="View">
+  <button id="walkBtn" title="Walk through the building at eye height">Walk inside</button>
   <button id="look" aria-pressed="false" title="Show the model as line drawing">Blueprint</button>
   <label class="sel">Cut at
     <select id="cut" aria-label="Cut the model at a floor"><option value="">No cut</option></select>
@@ -65,7 +91,7 @@
   <button id="plansBtn" aria-pressed="false" aria-controls="drawer">Plans</button>
   <button id="reset" title="Back to the road view">Reset view</button>
 </div>
-<div id="timeline" class="bar" aria-label="Construction stages">
+<div id="timeline" class="bar orbit-only" aria-label="Construction stages">
   <div class="row">
     <button id="play" aria-pressed="false">Play</button>
     <span id="stageNo">—</span>
@@ -74,7 +100,7 @@
   <input id="stage" type="range" min="1" max="1" value="1" step="1" aria-label="Construction stage">
   <div id="ticks" class="ticks"></div>
 </div>
-<aside id="drawer" aria-label="Plans from the DWG">
+<aside id="drawer" class="orbit-only" aria-label="Plans from the DWG">
   <nav>
     <button data-plan="typical" aria-pressed="true">1st to 3rd floor</button>
     <button data-plan="stilt" aria-pressed="false">Ground floor (parking)</button>
@@ -82,9 +108,19 @@
   </nav>
   <div id="planBox"></div>
 </aside>
+<div id="walkBar" class="bar walk-only" role="toolbar" aria-label="Walk">
+  <select id="walkGo" aria-label="Go to a place in the building"></select>
+  <button id="mapBtn" aria-pressed="true" aria-controls="mini">Map</button>
+  <button id="walkExit" title="Back to the model view (Esc)">Exit walk</button>
+</div>
+<div id="mini" class="walk-only" title="Click the map to go there"><div id="miniPlan"></div><span id="miniCap"></span></div>
+<div id="joy" class="walk-only" aria-hidden="true"><div id="joyKnob"></div></div>
+<div id="walkHint" class="walk-only" role="status"></div>
+<div id="fade" aria-hidden="true"></div>
 
 <script src="model/lakshmi-enclave.glb.js"></script>
 <script src="plans/plans.js"></script>
+<script src="walk.js"></script>
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
@@ -120,7 +156,8 @@ scene.fog = new THREE.Fog(PAPER.clone(), 70, 190);
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.55;
-scene.add(new THREE.HemisphereLight('#e4ecf3', '#8a7a66', 1.1));
+const hemi = new THREE.HemisphereLight('#e4ecf3', '#8a7a66', 1.1);
+scene.add(hemi);
 const sun = new THREE.DirectionalLight('#fff4e5', 2.6);
 sun.position.set(-14, 26, 22);
 sun.castShadow = true;
@@ -199,7 +236,7 @@ $('play').addEventListener('click', () => {
   playTimer = setInterval(() => { if (shown >= N) stopPlay(); else setStage(shown + 1); }, 1500);
 });
 addEventListener('keydown', e => {
-  if (e.target.closest('select, input, button')) return;
+  if (walk?.active || e.target.closest?.('select, input, button')) return;
   if (e.key === 'ArrowRight') { stopPlay(); setStage(shown + 1); } else if (e.key === 'ArrowLeft') { stopPlay(); setStage(shown - 1, false); }
 });
 setStage(N, false);
@@ -261,19 +298,42 @@ $('plansBtn').addEventListener('click', () => {
   if (open) showPlan(drawer.querySelector('nav button[aria-pressed=true]').dataset.plan);
 });
 
+// ---------------------------------------------------------------- walk inside (walk.js)
+const walk = window.createLakshmiWalk?.({
+  THREE, scene, camera, canvas, stages, meshes, roomTags, META, plans: window.LAKSHMI_PLANS, hemi,
+  hooks: {
+    beforeEnter() { // the whole building, finished, nothing cut away
+      stopPlay();
+      tweens.length = 0;
+      for (const s of stages) for (const p of s.children) p.position.copy(p.userData.home);
+      setStage(N, false);
+      cutSel.value = ''; setCut('');
+      if (blueprint) setBlueprint(false);
+      drawer.classList.remove('open'); $('plansBtn').setAttribute('aria-pressed', 'false');
+      controls.enabled = false;
+    },
+    afterExit() { controls.enabled = true; home(); $('walkBtn').focus(); },
+  },
+});
+if (walk) $('walkBtn').addEventListener('click', () => walk.enter());
+else $('walkBtn').hidden = true;
+
 // ---------------------------------------------------------------- loop
 const ease = t => 1 - Math.pow(1 - t, 3);
+let last = performance.now();
 renderer.setAnimationLoop(now => {
+  const dt = Math.min(0.1, Math.max(0, (now - last) / 1000)); last = now;
   for (let i = tweens.length - 1; i >= 0; i--) {
     const w = tweens[i], t = Math.min(1, Math.max(0, (now - w.t0) / w.dur));
     w.p.position.y = w.p.userData.home.y + w.dy * (1 - ease(t));
     if (t >= 1) tweens.splice(i, 1);
   }
-  controls.update();
+  if (walk?.active) walk.update(dt); else controls.update();
   renderer.render(scene, camera);
   labels.render(scene, camera);
 });
-window.__lk = { THREE, scene, camera, controls, stages, setStage, setBlueprint, setCut };
+window.__lk = { THREE, scene, camera, controls, stages, setStage, setBlueprint, setCut, walk, render: () => { renderer.render(scene, camera); labels.render(scene, camera); } };
+if (walk && location.hash === '#walk') walk.enter();
 </script>
 </body>
 </html>

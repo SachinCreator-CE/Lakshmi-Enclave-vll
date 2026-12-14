@@ -175,7 +175,7 @@ function walls(plan, y0) {
 }
 const isExterior = op => op.o === 'h' ? (op.c0 <= OUT.y0 + 0.05 || op.c1 >= OUT.y1 - 0.05) : (op.c0 <= OUT.x0 + 0.05 || op.c1 >= OUT.x1 - 0.05);
 const outward = op => op.o === 'h' ? (op.c0 <= OUT.y0 + 0.05 ? { face: op.c0, dir: -1 } : { face: op.c1, dir: 1 }) : (op.c0 <= OUT.x0 + 0.05 ? { face: op.c0, dir: -1 } : { face: op.c1, dir: 1 });
-function fittings(plan, y0) {
+function fittings(plan, y0, arcs = []) {
   for (const op of plan.ops) {
     const cm = (op.c0 + op.c1) / 2, w = op.e - op.s, fr = 0.05 / FT;
     const along = (a, b, h0, h1, mat, t) => { const tt = t / FT / 2; if (op.o === 'h') boxF(mat, a, b, cm - tt, cm + tt, y0 + h0, y0 + h1); else boxF(mat, cm - tt, cm + tt, a, b, y0 + h0, y0 + h1); };
@@ -186,14 +186,28 @@ function fittings(plan, y0) {
       const n = Math.max(1, Math.ceil(w * FT / 0.95));
       for (let k = 1; k < n; k++) { const x = op.s + w * k / n; along(x - fr / 2, x + fr / 2, op.sill, op.head, 'frame', 0.07); }
       if (op.tag === 'WS') for (let k = 1; k < 4; k++) { const h = op.sill + (op.head - op.sill) * k / 4; along(op.s, op.e, h - 0.02, h + 0.02, 'frame', 0.07); }
-    } else if (op.kind === 'window' || op.kind === 'grill') { // FG fabricated grill, SS safety grill
+    } else if (op.kind === 'grill' && op.tag === 'SS') { // collapsible safety gate at the flat entrance, folded open against the front jamb
+      const b = 0.018 / FT, stack = 0.55, n = 12;
+      for (let k = 0; k <= n; k++) { const x = op.e - fr - stack + (stack - b) * k / n; along(x, x + b, 0.02, op.head - 0.04, 'steel', 0.03); }
+      along(op.s, op.e, op.head - 0.04, op.head, 'steel', 0.05); along(op.e - fr - stack, op.e - fr, 1.0, 1.04, 'steel', 0.04);
+    } else if (op.kind === 'window' || op.kind === 'grill') { // FG fabricated grill
       const mat = op.kind === 'grill' ? 'steel' : 'frame', gap = op.kind === 'grill' ? 0.1 : 0.12, b = 0.018 / FT;
       const n = Math.max(2, Math.round(w * FT / gap));
       for (let k = 0; k <= n; k++) { const x = op.s + (w - b) * k / n; along(x, x + b, op.sill, op.head, mat, 0.018); }
       along(op.s, op.e, op.sill, op.sill + 0.04, mat, 0.04); along(op.s, op.e, op.head - 0.04, op.head, mat, 0.04);
       if (op.kind === 'grill') along(op.s, op.e, 1.0, 1.04, mat, 0.04);
     } else if (op.kind === 'door') {
-      along(op.s + fr, op.e - fr, 0, op.head - 0.05, op.tag === 'DL' ? 'steel' : 'door', 0.04);
+      // A door with a swing arc on the drawing stands open the way the plan draws it (leaf at 90 degrees at the hinge).
+      // Doors without one (the sliding lift door) stay shut.
+      const swings = arcs.filter(a => { const al = op.o === 'h' ? a.c[0] : a.c[1], pp = op.o === 'h' ? a.c[1] : a.c[0]; return al > op.s - 0.6 && al < op.e + 0.6 && pp > op.c0 - 0.6 && pp < op.c1 + 0.6 && a.r < w + 0.6; });
+      const lt = 0.04 / FT, mid = (op.s + op.e) / 2;
+      for (const a of swings) {
+        const perp = p => (op.o === 'h' ? p[1] : p[0]) - cm, tip = Math.abs(perp(a.ends[0])) > Math.abs(perp(a.ends[1])) ? a.ends[0] : a.ends[1];
+        const side = Math.sign(perp(tip)) || 1, al = op.o === 'h' ? a.c[0] : a.c[1], hinge = Math.min(op.e - fr, Math.max(op.s + fr, al));
+        const [a0, a1] = al < mid ? [hinge, hinge + lt] : [hinge - lt, hinge], face = side > 0 ? op.c1 : op.c0, p1 = face + side * Math.min(a.r, w - 2 * fr);
+        if (op.o === 'h') boxF('door', a0, a1, face, p1, y0, y0 + op.head - 0.05); else boxF('door', face, p1, a0, a1, y0, y0 + op.head - 0.05);
+      }
+      if (!swings.length) along(op.s + fr, op.e - fr, 0, op.head - 0.05, op.tag === 'DL' ? 'steel' : 'door', 0.04);
       along(op.s, op.s + fr, 0, op.head, 'frame', 0.1); along(op.e - fr, op.e, 0, op.head, 'frame', 0.1); along(op.s, op.e, op.head - 0.05, op.head, 'frame', 0.1);
     }
   }
@@ -341,10 +355,14 @@ part('water-tank');
 boxF('concrete', 21.5, 27.0, 34.0, 38.5, ROOF + HR + SLAB, ROOF + HR + SLAB + 0.15);
 cylinder('tank', 24.25 * FT, 36.25 * FT, 0.7, ROOF + HR + SLAB + 0.15, ROOF + HR + SLAB + 1.55);
 
-stage('glazing', 'Windows, doors and grills');
-for (let k = 0; k <= FLOORS; k++) { part(`glazing-L${k}`, { level: k }); fittings(planAt(k), base(k)); }
+stage('glazing', 'Floors, windows, doors and grills');
+for (let k = 0; k <= FLOORS; k++) {
+  part(`floor-L${k}`, { level: k }); // tiles in the flats; on the ground floor a parking finish that covers the plinth-beam grid
+  for (const r of rectMinus(OUT, [LIFT, STAIR])) rectF(k === 0 ? 'paving' : 'tile', shrink(r), k === 0 ? PLINTH - 0.03 : base(k), k === 0 ? PLINTH : base(k) + 0.012);
+  part(`glazing-L${k}`, { level: k }); fittings(planAt(k), base(k), RAW.floors[k === 0 ? 'stilt' : 'typical'].arcs || []);
+}
 part('glazing-headroom', { level: FLOORS + 1 });
-boxF('door', 11.92, 12.08, 34.6, 37.4, ROOF, ROOF + 2.08); // terrace door
+boxF('door', 11.75 - 2.75, 11.75, 34.6, 34.6 + 0.04 / FT, ROOF, ROOF + 2.08); // terrace door, open onto the terrace
 
 stage('landscape', 'Paving, compound wall, gate and trees');
 part('paving');
@@ -365,11 +383,11 @@ part('compound-wall');
   for (const x of [2.0 - 0.375, 11.75 + 0.375]) { const [px, py] = frontAt(x, -0.25); boxF('wall', px - 0.375, px + 0.375, py - 0.375, py + 0.375, 0, 1.45); }
 }
 part('gate');
-{
-  const xa = 2.0, xb = 11.75, n = Math.round((xb - xa) * FT / 0.11);
-  for (let i = 0; i <= n; i++) { const [x, y] = frontAt(xa + (xb - xa) * i / n, -0.25); boxF('frame', x - 0.03, x + 0.03, y - 0.03, y + 0.03, 0.48, 1.42); }
-  segWall('frame', frontAt(xa, -0.25), frontAt(xb, -0.25), 0.12, 1.38, 1.44);
-  segWall('frame', frontAt(xa, -0.25), frontAt(xb, -0.25), 0.12, 0.46, 0.52);
+{ // MS sliding gate, slid open behind the compound wall (shut, it spans x 2.0 to 11.75)
+  const xa = 12.35, xb = 22.1, off = -0.85, n = Math.round((xb - xa) * FT / 0.11);
+  for (let i = 0; i <= n; i++) { const [x, y] = frontAt(xa + (xb - xa) * i / n, off); boxF('frame', x - 0.03, x + 0.03, y - 0.03, y + 0.03, 0.19, 1.42); }
+  segWall('frame', frontAt(xa, off), frontAt(xb, off), 0.12, 1.38, 1.44);
+  segWall('frame', frontAt(xa, off), frontAt(xb, off), 0.12, 0.17, 0.23);
 }
 part('trees');
 for (const [x, s, seed] of [[-5.5, 1, 1], [36.5, 0.85, 7]]) {
@@ -386,6 +404,7 @@ const MAT = { // [name, sRGB colour, roughness, metalness, alpha]
   door: ['Door', '#7A5232', 0.65, 0], earth: ['Earth', '#9A5B3C', 1, 0], ground: ['Ground', '#8C8A80', 1, 0],
   paving: ['Paving', '#BEB7AB', 0.95, 0], road: ['Road', '#3A3C3F', 0.95, 0], marking: ['Marking', '#E6E1D6', 0.9, 0],
   trunk: ['Trunk', '#5A4636', 0.9, 0], foliage: ['Foliage', '#6E8A5A', 0.9, 0], tank: ['Tank', '#1E2124', 0.6, 0],
+  tile: ['Tile', '#DCD3C5', 0.3, 0],
 };
 const lin = h => [1, 3, 5].map(i => { const c = parseInt(h.slice(i, i + 2), 16) / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; });
 const doc = new Document();
@@ -435,6 +454,10 @@ await io.write(here(`../model/${files.meshopt}`), doc);
 const kept = ([name, N]) => !N.parent || N.prims.size;
 const stages = [...nodes].filter(([, N]) => !N.parent).map(([name, N]) => ({ node: name, ...N.extras, parts: [...nodes].filter(e => kept(e) && e[1].parent === name).map(([m, M]) => ({ node: m, ...M.extras })) }));
 const rooms = [];
+const spotAt = ([x, y], h, yaw) => ({ pos: [+(x * FT).toFixed(3), +h.toFixed(3), +(y * FT).toFixed(3)], yaw: +yaw.toFixed(4) });
+const hall = RAW.floors.typical.rooms.find(r => /HALL/.test(r.name)), HALL = hall ? [hall.x, hall.y] : [7, 23.7];
+const dm = PLAN.typical.ops.find(o => o.tag === 'DM'), MAIN_DOOR = dm ? [(dm.s + dm.e) / 2, (dm.c0 + dm.c1) / 2] : [4.66, 32.75];
+const LOBBY = [15.25, 36.25], LOBBY_YAW = Math.atan2(LOBBY[0] - MAIN_DOOR[0], LOBBY[1] - MAIN_DOOR[1]); // lift lobby, facing the flat's main door
 for (let k = 0; k <= FLOORS; k++) for (const r of RAW.floors[k === 0 ? 'stilt' : 'typical'].rooms) rooms.push({ level: k, level_name: LEVEL(k), name: r.name, size: r.size, position: [+(r.x * FT).toFixed(3), +(base(k) + 1.2).toFixed(3), +(r.y * FT).toFixed(3)] });
 const meta = {
   model: 'Lakshmi Enclave', files, units: 'metres', axes: 'X right (seen from the road), Y up, Z towards the road', north: [0, 0, 1],
@@ -444,7 +467,17 @@ const meta = {
   bounds_m: { min: lo.map(v => +v.toFixed(3)), max: hi.map(v => +v.toFixed(3)) },
   building_box_m: { min: [+(OUT.x0 * FT).toFixed(3), 0, +(OUT.y0 * FT).toFixed(3)], max: [+(OUT.x1 * FT).toFixed(3), +(ROOF + HL + SLAB).toFixed(3), +(OUT.y1 * FT).toFixed(3)] },
   stages, rooms, materials: Object.values(MAT).map(m => m[0]),
-  assumed: ['Front windows WL and WS', 'Sit-out parapet 0.9 m with a steel rail', '1 ft sunshades over exterior windows', 'Floor bands', 'Headroom 2.75 m and lift room 3.65 m', 'Compound wall 1.5 m (front 1.2 m) and gate', 'Water tank', 'Road width'],
+  walk: { // start points for the walk-through: feet position in metres, yaw 0 looks towards the rear (-Z), PI/2 towards -X
+    eye_m: 1.6,
+    spots: [
+      { name: 'Street, at the gate', level: 0, ...spotAt(frontAt(6.875, 7.5), 0, 0) },
+      { name: 'Parking', level: 0, ...spotAt([7.0, 35.5], PLINTH, 0) },
+      ...[...Array(FLOORS)].map((_, i) => ({ name: `${LEVEL(i + 1)} lobby`, level: i + 1, ...spotAt(LOBBY, base(i + 1) + 0.012, LOBBY_YAW) })),
+      { name: `${LEVEL(1)} living room`, level: 1, ...spotAt(HALL, base(1) + 0.012, 0) },
+      { name: 'Terrace', level: FLOORS + 1, ...spotAt([6.0, 20.0], ROOF, Math.PI) },
+    ],
+  },
+  assumed: ['Doors shown open as drawn; the flat safety grill folded and the gate slid open', 'Floor tiles', 'Front windows WL and WS', 'Sit-out parapet 0.9 m with a steel rail', '1 ft sunshades over exterior windows', 'Floor bands', 'Headroom 2.75 m and lift room 3.65 m', 'Compound wall 1.5 m (front 1.2 m) and gate', 'Water tank', 'Road width'],
 };
 writeFileSync(here(`../model/${files.meta}`), JSON.stringify(meta, null, 1));
 const b64 = readFileSync(here(`../model/${files.meshopt}`)).toString('base64');

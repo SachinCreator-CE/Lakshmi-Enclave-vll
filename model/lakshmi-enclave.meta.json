@@ -279,12 +279,22 @@
   {
    "node": "stage-11-glazing",
    "stage": 11,
-   "label": "Windows, doors and grills",
+   "label": "Floors, windows, doors and grills",
    "parts": [
+    {
+     "node": "floor-L0",
+     "stage": 11,
+     "level": 0
+    },
     {
      "node": "glazing-L0",
      "stage": 11,
      "level": 0
+    },
+    {
+     "node": "floor-L1",
+     "stage": 11,
+     "level": 1
     },
     {
      "node": "glazing-L1",
@@ -292,9 +302,19 @@
      "level": 1
     },
     {
+     "node": "floor-L2",
+     "stage": 11,
+     "level": 2
+    },
+    {
      "node": "glazing-L2",
      "stage": 11,
      "level": 2
+    },
+    {
+     "node": "floor-L3",
+     "stage": 11,
+     "level": 3
     },
     {
      "node": "glazing-L3",
@@ -899,9 +919,87 @@
   "Marking",
   "Trunk",
   "Foliage",
-  "Tank"
+  "Tank",
+  "Tile"
  ],
+ "walk": {
+  "eye_m": 1.6,
+  "spots": [
+   {
+    "name": "Street, at the gate",
+    "level": 0,
+    "pos": [
+     2.022,
+     0,
+     14.551
+    ],
+    "yaw": 0
+   },
+   {
+    "name": "Parking",
+    "level": 0,
+    "pos": [
+     2.134,
+     0.45,
+     10.82
+    ],
+    "yaw": 0
+   },
+   {
+    "name": "First floor lobby",
+    "level": 1,
+    "pos": [
+     4.648,
+     3.512,
+     11.049
+    ],
+    "yaw": 1.2514
+   },
+   {
+    "name": "Second floor lobby",
+    "level": 2,
+    "pos": [
+     4.648,
+     6.562,
+     11.049
+    ],
+    "yaw": 1.2514
+   },
+   {
+    "name": "Third floor lobby",
+    "level": 3,
+    "pos": [
+     4.648,
+     9.612,
+     11.049
+    ],
+    "yaw": 1.2514
+   },
+   {
+    "name": "First floor living room",
+    "level": 1,
+    "pos": [
+     2.136,
+     3.512,
+     7.223
+    ],
+    "yaw": 0
+   },
+   {
+    "name": "Terrace",
+    "level": 4,
+    "pos": [
+     1.829,
+     12.65,
+     6.096
+    ],
+    "yaw": 3.1416
+   }
+  ]
+ },
  "assumed": [
+  "Doors shown open as drawn; the flat safety grill folded and the gate slid open",
+  "Floor tiles",
   "Front windows WL and WS",
   "Sit-out parapet 0.9 m with a steel rail",
   "1 ft sunshades over exterior windows",
