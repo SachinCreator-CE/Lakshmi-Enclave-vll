@@ -9,7 +9,7 @@
     const $ = id => document.getElementById(id);
     const FT = 0.3048, LEVELS = META.levels, TOP = LEVELS.length - 1;
     const FLOOR0 = LEVELS[0].floor_m, FH = META.floor_to_floor_m;
-    const SPOTS = (META.walk && META.walk.spots) || [], EYE = (META.walk && META.walk.eye_m) || 1.6;
+    const SPOTS = (META.walk && META.walk.spots) || [], EYE = (META.walk && META.walk.eye_m) || 1.5;
     const RADIUS = 0.25, SIDE = 0.17, STEP_UP = 0.4, STEP_DOWN = 0.5; // body radius, jamb feelers, steps you can climb or drop
     const BODY = [0.45, 1.0, 1.75];                                    // heights of the forward feelers above the feet
     const WALK = 1.4, RUN = 3.0, GLIDE = 1.8, TURN = 1.7;              // m/s, rad/s
@@ -318,12 +318,16 @@
     }
 
     // ------------------------------------------------------------ enter, exit, step
+    // Field of view by screen shape: 70 degrees tall on a phone held upright; on a wide screen about 79 degrees across,
+    // which looks like the walk-through video instead of a fish-eye.
+    const walkFov = () => { const a = innerWidth / Math.max(1, innerHeight); return a <= 1 ? 70 : Math.min(70, Math.max(50, 2 * Math.atan(Math.tan(37 * Math.PI / 180) / a) * 180 / Math.PI)); };
+    addEventListener('resize', () => { if (active) { camera.fov = walkFov(); camera.updateProjectionMatrix(); } });
     function enter(i = Math.max(0, SPOTS.findIndex(s => /lobby/i.test(s.name)))) {
       if (active || !SPOTS.length) return;
       hooks.beforeEnter();
       scene.updateMatrixWorld(true);
       Object.assign(saved, { fov: camera.fov, near: camera.near, hemi: hemi.intensity, ground: hemi.groundColor.clone(), env: scene.environmentIntensity });
-      camera.fov = 70; camera.near = 0.05; camera.updateProjectionMatrix();
+      camera.fov = walkFov(); camera.near = 0.05; camera.updateProjectionMatrix();
       hemi.intensity = 1.45; hemi.groundColor.set('#e8e1d6'); scene.environmentIntensity = 0.8; // light bounced off floors lifts the ceilings
       dressUp(true);
       active = true; document.body.classList.add('walking');

@@ -15,7 +15,7 @@ export function planFloor(RAW, COR, name) {
     if (k in C.dropOpenings || !op.hosts.every(h => ids.has(h))) continue; // openings die with their host walls
     if (k in C.fill) { walls.push({ id: `fill-${k}`, o: op.o, c0: op.c0, c1: op.c1, s: op.s, e: op.e, t: +(op.c1 - op.c0).toFixed(3) }); continue; }
     const r = C.retype[k];
-    ops.push({ ...op, ...(r ? { kind: r.kind, tag: r.tag ?? undefined } : {}) });
+    ops.push({ ...op, ...(r ? { kind: r.kind, tag: r.tag ?? undefined } : {}), ...(r?.sill_m != null ? { sill_m: r.sill_m, head_m: r.head_m } : {}) }); // a retype may also set the sill and head (as built)
   }
   for (const a of C.addOpenings) ops.push({ ...a, via: 'add', hosts: [] });
   for (const op of ops) {

@@ -65,8 +65,7 @@
  ],
  "tops_m": {
   "parapet": 16.7,
-  "headroom": 18.602,
-  "lift_room": 19.502
+  "headroom": 18.602
  },
  "bounds_m": {
   "min": [
@@ -76,7 +75,7 @@
   ],
   "max": [
    12.902,
-   19.952,
+   18.652,
    22.668
   ]
  },
@@ -88,7 +87,7 @@
   ],
   "max": [
    8.636,
-   19.502,
+   18.602,
    12.04
   ]
  },
@@ -237,7 +236,7 @@
   {
    "node": "stage-09-headroom",
    "stage": 9,
-   "label": "Headroom and lift room",
+   "label": "Headroom over the stair and lift",
    "level": 5,
    "parts": [
     {
@@ -319,10 +318,6 @@
     },
     {
      "node": "railings",
-     "stage": 11
-    },
-    {
-     "node": "water-tank",
      "stage": 11
     }
    ]
@@ -1153,25 +1148,53 @@
   "Paving",
   "Road",
   "Marking",
-  "Tank",
   "Tile",
   "Brown",
-  "Timber",
   "uPVC",
   "Rail glass",
   "Cladding",
   "Groove",
   "Name band",
   "Gold",
-  "Lobby tile",
+  "Black granite",
   "Stone 1",
   "Stone 2",
   "Stone 3",
   "Grout",
-  "Lamp"
+  "Lamp",
+  "Dark floor tile",
+  "Teal tile",
+  "Teal pattern tile",
+  "Blue tile",
+  "Blue pattern tile",
+  "White tile",
+  "Cream tile",
+  "Beige tile",
+  "Pooja marble",
+  "Platform granite",
+  "Porcelain",
+  "Kitchen shelf",
+  "Sit-out tile",
+  "Tile leaf",
+  "Tile diamond",
+  "Teak",
+  "Door laminate",
+  "Toilet door",
+  "Door frame",
+  "Carving",
+  "Louvred steel",
+  "Brass",
+  "Chrome",
+  "Frosted glass",
+  "Teak groove",
+  "Teak moulding",
+  "Black quartz sink",
+  "Yellow tap handle",
+  "LED white",
+  "PVC pipe"
  ],
  "walk": {
-  "eye_m": 1.6,
+  "eye_m": 1.5,
   "spots": [
    {
     "name": "Street, at the gate",
@@ -1255,16 +1278,15 @@
    }
   ]
  },
- "as_built": "The front follows VLL's photos of the finished building (2026-12-14): eyebrows, glass sit-out railings, lobby and staircase windows with brown surrounds and bare steel bars, grooved cladding, timber screens, the stone mosaic in the sit-outs (seen on the ground floor; VLL asked for it on every floor), the name board and the gates. Sizes are measured off the photos.",
+ "as_built": "The front follows VLL's photos of the finished building (2026-12-14): eyebrows, glass sit-out railings, lobby and staircase windows with brown surrounds and bare steel bars, grooved cladding, louvred steel screens, the stone mosaic in the sit-outs (seen on the ground floor; VLL asked for it on every floor), the name board and the gates. No lift room or water tank on the roof (VLL asked to remove them). Sizes are measured off the photos. Inside, the finishes follow VLL's walk-through video (2026-12-14): beige marble-look floor tiles, dark tiles in the kitchen, utility and balcony, a teal and a blue bathroom, a white marble pooja with gold strips, black granite in the lift lobby, flower-pattern sit-out tiles, a grey louvred steel safety door, carved teak main and pooja doors, laminate room doors, white uPVC windows with white grills, a black granite kitchen counter, WCs and basins.",
  "assumed": [
   "Doors shown open as drawn; the flat safety grill folded, the car gate shut and the wicket gate open",
-  "Floor tiles",
   "Front sizes (measured off photos, not drawn)",
   "1 ft sunshades over the side and rear windows",
   "Floor bands on the sides and rear",
-  "Headroom 2.75 m and lift room 3.65 m",
+  "Headroom 2.75 m",
   "Compound wall 1.5 m at the sides and rear",
-  "Water tank",
-  "Road width"
+  "Road width",
+  "The bathroom by bedroom 2 is built as drawn, with the dress between (the video suggests the dress may be part of the bathroom)"
  ]
 }

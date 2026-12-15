@@ -26,7 +26,8 @@
       "h12.50:7.75": { "kind": "opening", "tag": null, "note": "kitchen open to dining" },
       "h28.00:17.25": { "kind": "opening", "tag": null, "note": "bedroom-2 to dress, no door" },
       "h32.50:13.25": { "kind": "door", "tag": "DL", "note": "lift door" },
-      "v11.75:32.50": { "kind": "grill", "tag": "SS", "note": "S.S. safety grill between lift lobby and sit-out" }
+      "v11.75:32.50": { "kind": "grill", "tag": "SS", "note": "S.S. safety grill between lift lobby and sit-out" },
+      "v1.50:9.00": { "kind": "window", "tag": "W3", "sill_m": 1.15, "head_m": 2.134, "source": "video 2026-12-14", "note": "kitchen window over the sink: its sill sits above the tiled splash-back, with the taps below it (as built)" }
     },
     "partial": [
       { "wall": "h39.00:2.00", "s": 2.0, "e": 11.75, "height_m": 0.3, "head_m": 2.45, "rail": "glass", "note": "sit-out front: 0.3 m upstand with a glass railing, open up to a downstand under the eyebrow (as built, from photos 2026-12-14)" }

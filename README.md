@@ -14,14 +14,14 @@ Open `preview.html` to check everything (see "Preview" below).
 | `data/house.json` | House facts for the site: plot, setbacks, footprint, areas, rooms, door and window schedule, levels, facing, and what was built differently from the drawing. |
 | `plans/typical-floor.svg`, `plans/stilt-floor.svg` | Clean web plans of the flat floors (ground to 3rd) and the stilt floor (parking), with a draw-on animation (`class="draw"`). Road at the bottom. |
 | `plans/plans.js` | The same SVGs as `window.LAKSHMI_PLANS`, for the preview. |
-| `model/lakshmi-enclave.meshopt.glb` | The 3D model for the website (331 KB, meshopt-compressed). |
-| `model/lakshmi-enclave.glb` | The same model uncompressed (about 2 MB), for Blender or other tools. |
+| `model/lakshmi-enclave.meshopt.glb` | The 3D model for the website (about 1.25 MB, meshopt-compressed, textures included). |
+| `model/lakshmi-enclave.glb` | The same model uncompressed (about 5.5 MB), for Blender or other tools. |
 | `model/lakshmi-enclave.meta.json` | Stages, levels, room label positions, start points for walking inside, what follows the photos and what is assumed. |
 | `model/lakshmi-enclave.glb.js` | Model and meta as scripts, for the preview. |
 | `index.html` | Sends visitors on to `preview.html` (for GitHub Pages). |
 | `preview.html` | A page to check the model and plans, and to walk through the building. |
 | `walk.js` | Walking inside, for `preview.html`. |
-| `tools/` | The scripts that make all of the above. |
+| `tools/` | The scripts that make all of the above. `tools/lib/` holds the tile and wood textures (drawn by code, stored in the model as JPEG) and the detailed doors, taps, basins, WCs, lights and switches. |
 
 ## The house
 
@@ -29,22 +29,38 @@ Open `preview.html` to check everything (see "Preview" below).
 - Building footprint 26'10" × 38'0": 1,019.7 sq ft, 82.5% of the plot.
 - Stilt floor: parking for 4 cars, with the lift, the 6'0" stair, a store and a toilet.
 - Ground, 1st, 2nd and 3rd floors: one 2 BHK flat each, 4 flats in all (hall, kitchen, utility, pooja, 2 bedrooms, dress, 2 toilets, sit-out, balcony).
-- Terrace on top, with the stair headroom and the lift room.
+- Terrace on top, with the headroom over the stair and the lift.
 - VLL confirmed this on 2026-12-14: stilt parking, then ground + 3 floors of flats. This corrects the note of 2026-12-12, which had the parking on the ground floor and flats on the 1st to 3rd floors only. The drawing titles agree: "PROPOSED STILT FLOOR PLAN" is the parking, and "GF+3 FLOORS (TYPICAL)" is used on the ground to 3rd floors.
 - Gross built-up area about 5,241 sq ft, measured to the outer wall faces (stilt floor + 4 flat floors + headroom). This is not a RERA carpet area.
-- Floor to floor 3.05 m. Floor levels: stilt 0.45 m (the plinth), ground 3.50 m, 1st 6.55 m, 2nd 9.60 m, 3rd 12.65 m, terrace 15.70 m. The lift room top is at 19.5 m.
+- Floor to floor 3.05 m. Floor levels: stilt 0.45 m (the plinth), ground 3.50 m, 1st 6.55 m, 2nd 9.60 m, 3rd 12.65 m, terrace 15.70 m. The headroom top is at 18.6 m.
 - **North-facing.** The compass on the stilt floor plan is drawn upside down: N points to the road. So the road is on the north, the kitchen is in the south-east corner and the big bedroom in the south-west. `structure.json` says `"up": "N"`, which does not match the drawing.
 
 ## The front, as built
 
 The drawing shows the front wall plain. The model's front follows VLL's photos of the finished building (2026-12-14). Sizes are measured off the photos, not drawn.
 
-- Sit-outs: a 0.3 m upstand with a glass railing (steel posts and handrail), a brown eyebrow above, a false ceiling with three downlights, and a timber louvre screen at the front of the side opening.
+- Sit-outs: a 0.3 m upstand with a glass railing (steel posts and handrail), a brown eyebrow above, a false ceiling with three downlights, and a grey louvred steel panel at the front of the side opening.
 - A stone mosaic on the back wall of every sit-out. The photos show it on the ground floor; VLL asked for it on all four floors.
 - Lift lobby: a window with six bare, unpainted steel bars on every flat floor and on the headroom.
 - Staircase: white uPVC windows in deep brown box surrounds.
-- Grooved cladding up the right of the front, from the ground to the headroom top. No floor bands or sunshades on the front. Brown copings on the parapet, headroom and lift room.
+- Grooved cladding up the right of the front, from the ground to the headroom top. No floor bands or sunshades on the front. Brown copings on the parapet and the headroom.
 - Stilt floor: the parking entrance and the lift lobby both open to the front, under a beige band with the name in gold letters, as on the photo ("LAKSHMI ENCLAVE # 3/2-2"). A brown slatted car gate, and a wicket gate with two steps up from the footpath into the lobby.
+- Roof: only the headroom over the stair and the lift. There is no lift room above it and no water tank on show (VLL asked to remove them, 2026-12-14).
+
+## Inside, as built
+
+The drawing shows only walls, doors and windows. The finishes inside follow VLL's walk-through video of a finished flat (2026-12-14), and every flat floor gets the same.
+
+- Floors: glossy beige marble-look tiles in the living room, bedrooms, foyer and pooja. Dark brown tiles in the kitchen, utility and balcony. Black granite in the lift lobby. White tiles with brown leaf flowers and grey diamonds in the sit-out.
+- Kitchen: an L-shaped black granite counter over open shelves, the sink under the window, cream tiles above the counter.
+- Bathrooms: the teal one is off bedroom 1 and the blue one off bedroom 2. Each has the floor and two 0.3 m courses of wall tile (to 0.6 m) in its colour, one white course, a patterned band from 0.9 m up to the ventilator sill (1.52 m), and white tiles above; a wall-hung WC, a basin, a health faucet (holder at 0.78 m), a shower and a tap. This is checked against the plan: the video goes from the pooja door straight into bedroom 1, and from the blue bathroom's bedroom out onto the balcony, which only bedroom 2 has.
+- Pooja: white marble-look tiles with thin gold strips, and a granite platform about 0.28 m high.
+- Utility and balcony: beige wall tiles.
+- Lift lobby: black granite on the lift wall. A grey louvred steel safety door opens from the lobby to the sit-out; its two leaves stand open.
+- Doors: carved teak main and pooja doors; wood-grain laminate with small white and grey squares on the bedroom, utility and balcony doors; horizontally streaked laminate on the two bathroom doors only. The main door has carved bands and 8 cm brass studs. The main and pooja frames are teak; the others are dark brown.
+- Windows: white uPVC with a white grill inside: horizontal bars about 11.5 cm apart and two uprights.
+- Lights and switches: LED tube lights on the walls at 2.4 m (one over the kitchen opening in the living room), round lights on the ceilings of the bathrooms, utility, balcony, lobby and pooja, and switch plates at 1.37 m.
+- Sizes: checked against the video frame by frame (door heads against the ceiling, the kitchen counter at 0.85 m and its tiles to 2.1 m, window sills, skirting, tile sizes). The overall scale matches; the heights above are the ones that were changed to match.
 
 ## The model
 
@@ -60,7 +76,7 @@ The model is built in 13 stages, each a group node with `extras.stage` and `extr
 6. First floor columns, second floor slab
 7. Second floor columns, third floor slab
 8. Third floor columns, terrace slab
-9. Headroom and lift room
+9. Headroom over the stair and lift
 10. Block walls
 11. Facade: eyebrows, window surrounds, cladding, railings, name board
 12. Floors, ceilings, windows, doors and grills
@@ -75,13 +91,13 @@ For the website: load the meshopt GLB with three.js `GLTFLoader` and `MeshoptDec
 These are in the model only; the SVG plans show the drawing as drawn.
 
 - 1 ft sunshades over the side and rear windows, and floor bands on the sides and rear.
-- Headroom 2.75 m and lift room 3.65 m high, terrace door, water tank (set back from the front).
+- Headroom 2.75 m high, and the terrace door.
 - Compound wall 1.5 m at the sides and rear (1.8 m at the front, with the gates). Footpath and road.
 - FG on the drawing is read as a fabricated grill.
 - Door heads at 7'0", window sills at 3'0", ventilator sills at 5'0".
 - Doors stand open the way the plan draws their swing, so you can walk through. The lift door has no swing and stays shut. The flat's safety grill is folded open, the car gate is shut, and the wicket gate and the terrace door are open.
-- Tiled floors in the flats; the parking floor is paved over the plinth beams.
-- No furniture: the drawing's furniture is loose lines, not blocks, so the rooms are shown empty.
+- The parking floor is paved over the plinth beams.
+- No loose furniture: the drawing's furniture is loose lines, not blocks. Only the built-in kitchen counter, WCs, basins and pooja platform are shown, sized by eye from the video.
 
 ## Still to check with VLL
 
@@ -89,6 +105,8 @@ These are in the model only; the SVG plans show the drawing as drawn.
 - The north-facing reading above.
 - `structure.json` is titled "STILT + 3 FLOORS" and lists four floor heights, one floor fewer than the building. The model repeats the same columns, beams and slab for the 3rd floor and the terrace slab, so that part of the frame is not from a structural drawing.
 - The name on the board, "LAKSHMI ENCLAVE # 3/2-2", is read off the photo.
+- The dress by bedroom 2: in the video the blue bathroom's door seems to sit where the drawing has the open way into the dress, with the basin in the dress area, as if the dress was built as part of the bathroom. The model keeps the drawing (an open dress with the bathroom door on its side). Check on site.
+- The bathroom doors: in the video they look about 0.91 m (3'0") wide; the drawing has 2'6" (0.76 m). The model keeps the drawing.
 - Every figure in `data/house.json`. Areas here are gross; a RERA carpet area needs VLL's own numbers.
 - The drawing says "SAFTY S.S GATE"; the web plan says "SAFETY".
 
@@ -118,7 +136,7 @@ Run that from this folder, then open <http://localhost:8765/preview.html>. It ne
 - Blueprint switches to a line drawing.
 - Cut at shows one floor from above with the room names.
 - Plans opens the SVGs.
-- Walk inside puts you at eye height (1.6 m) in the ground floor lift lobby, facing the flat's main door. Open `preview.html#walk` to start there directly.
+- Walk inside puts you at eye height (1.5 m, with a field of view set by the screen shape, so a wide screen looks like the video rather than a fish-eye) in the ground floor lift lobby, facing the flat's main door. Open `preview.html#walk` to start there directly.
 
 ### Walking inside
 
@@ -132,7 +150,7 @@ Run that from this folder, then open <http://localhost:8765/preview.html>. It ne
 | Leave | Esc or Exit walk | Exit walk |
 
 - You can walk from the street up the two steps and through the wicket gate into the lift lobby, on into the parking, up the stairs to every floor and out onto the terrace.
-- Walls, railings, parapets, door leaves, gates, timber screens and glass stop you. You step up stairs and kerbs, but you can't step off a drop more than half a metre.
+- Walls, railings, parapets, door leaves, gates, louvred screens, counters and glass stop you. You step up stairs and kerbs, but you can't step off a drop more than half a metre.
 - Room names show when you can see them. The line under the title names the floor and the room you are in.
 - While walking, the soffits and beams show as white plaster and the stairs as granite. Leaving puts the model back as it was.
 - Go to has the street, the parking, the lobby of each flat floor, the ground floor living room and the terrace. They come from `walk.spots` in the meta.

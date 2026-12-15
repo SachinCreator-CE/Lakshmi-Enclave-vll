@@ -76,8 +76,7 @@
   "second_floor": 9.6,
   "third_floor": 12.65,
   "terrace": 15.7,
-  "headroom_top_assumed": 18.602,
-  "lift_room_top_assumed": 19.502
+  "headroom_top_assumed": 18.602
  },
  "floor_to_floor_m": 3.05,
  "gross_area_sqft": {
@@ -377,7 +376,7 @@
     "tag": "W3",
     "kind": "window",
     "width": "3'0\"",
-    "sill_m": 0.914,
+    "sill_m": 1.15,
     "head_m": 2.134,
     "count": 1
    },
@@ -547,15 +546,19 @@
  },
  "as_built": [
   "The front is not on the drawing (it shows the front wall plain). It follows VLL's photos of the finished building (2026-12-14), with sizes measured off the photos:",
-  "Sit-out fronts: 0.3 m upstand with a glass railing (steel posts and handrail), a brown eyebrow above, a false ceiling with three downlights, a timber louvre screen at the front of the side opening. Stone mosaic on the back wall of every sit-out (seen on the ground floor; VLL asked for it on all floors, 2026-12-14).",
+  "Sit-out fronts: 0.3 m upstand with a glass railing (steel posts and handrail), a brown eyebrow above, a false ceiling with three downlights, a grey louvred steel panel at the front of the side opening (as in the video). Stone mosaic on the back wall of every sit-out (seen on the ground floor; VLL asked for it on all floors, 2026-12-14).",
   "Lift lobby: a window with six bare steel bars on every flat floor and on the headroom (WL). Staircase: white uPVC windows in brown box surrounds (WS).",
-  "Grooved cladding up the right of the front, from the ground to the headroom top. No floor bands or sunshades on the front. Brown copings on the parapet, headroom and lift room.",
+  "Grooved cladding up the right of the front, from the ground to the headroom top. No floor bands or sunshades on the front. Brown copings on the parapet and the headroom.",
+  "Roof: only the headroom over the stair and lift. No lift room above it and no water tank on show (VLL, 2026-12-14).",
+  "Inside the flats (VLL's walk-through video, 2026-12-14): glossy beige marble-look floor tiles in the living room, bedrooms, foyer and pooja; dark brown tiles in the kitchen, utility and balcony; black granite in the lift lobby and on the lift wall; white tiles with brown leaf flowers and grey diamonds in the sit-out.",
+  "Kitchen: an L-shaped black granite counter over open shelves, with the sink under the window, and cream tiles above it. Utility and balcony: beige tiles. Bathrooms: the teal one off bedroom 1 and the blue one off bedroom 2 (checked against the plan: the walk goes from the pooja into bedroom 1, and from bedroom 2 onto its balcony; floor and lower walls, a patterned band, white above), each with a wall-hung WC and a basin. Pooja: white marble-look tiles with thin gold strips and a granite platform.",
+  "Doors: carved teak main and pooja doors (the pooja door has glass panes with bells); wood-grain laminate with small white and grey squares on the bedroom, utility and balcony doors; horizontally streaked laminate on the two bathroom doors; teak frames on the main and pooja doors, dark brown on the others. Windows: white uPVC with white grills of horizontal bars. The lobby to sit-out opening has a grey louvred steel safety door.",
   "Stilt floor: the parking entrance and the lift lobby both open to the front under a beige band with the name in gold letters. Brown slatted car gate, and a wicket gate with two steps up from the footpath into the lobby."
  ],
  "assumptions": [
   "Stilt floor: the lift lobby is also open to the parking on its left (as drawn).",
   "FG is read as a fabricated (MS) grill over a 3'0\" sill.",
   "Sill and lintel heights follow common practice: window sill 3'0\", ventilator sill 5'0\", lintel 7'0\".",
-  "Headroom (2.75 m) and lift room (3.65 m) heights are assumed."
+  "The headroom height (2.75 m) is assumed."
  ]
 }
