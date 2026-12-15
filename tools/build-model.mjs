@@ -19,6 +19,8 @@ const arg = n => (process.argv.find(a => a.startsWith(`--${n}=`)) || '').split('
 const optional = async p => { try { return await import(p); } catch (e) { if (e.code === 'ERR_MODULE_NOT_FOUND' && String(e.message).includes(p.slice(2))) return {}; throw e; } };
 const TEX_TILES = await optional('./lib/tex-tiles.mjs'), TEX_WOOD = await optional('./lib/tex-wood.mjs');
 const DOORS = await optional('./lib/details-doors.mjs'), FIX = await optional('./lib/details-fixtures.mjs'), JPEG = await optional('./lib/jpeg.mjs');
+const CAR_KIT = await optional('./lib/car-kit.mjs'), CARS = process.env.LK_CAR_SHEET ? { fortuner: {}, ferrari: {}, bmw: {} } // car-sheet mode draws one car alone, so a half-written other car cannot break it
+  : { fortuner: await optional('./lib/car-fortuner.mjs'), ferrari: await optional('./lib/car-ferrari.mjs'), bmw: await optional('./lib/car-bmw.mjs') };
 const TEXTURES = { ...(TEX_TILES.TEXTURES || {}), ...(TEX_WOOD.TEXTURES || {}) };
 const FLOORS = Number(arg('floors') ?? 4);
 if (!Number.isInteger(FLOORS) || FLOORS < 1 || FLOORS > 6) throw new Error('--floors must be a whole number from 1 to 6');
@@ -189,8 +191,32 @@ const api = (() => {
   };
   const disc = (mat, F, r, w0, w1, seg = 24) => prismL(mat, F, [...Array(seg)].map((_, k) => [r * Math.cos(k / seg * Math.PI * 2), r * Math.sin(k / seg * Math.PI * 2)]), w0, w1);
   const uvLocal = (mat, F, uLen, vLen, fn) => { const prev = UVF; UVF = { mat, F, uLen, vLen }; try { fn(); } finally { UVF = prev; } };
-  return { L, frame, turn, box, prism: prismL, tube: (mat, p, q, r, seg = 12) => tube(mat, p, q, r, seg), sphere: (mat, c, r, seg = 12) => sphere(mat, c, r, seg), cone, disc, uvLocal };
+  // Free triangles in a frame: verts [[u, v, w]], normals [[nu, nv, nw]] per vertex (smooth shading), idx [a, b, c, ...].
+  // Each triangle is wound to face the way its vertex normals point, so mirrored or hand-built meshes come out right.
+  const mesh = (mat, F, verts, normals, idx) => {
+    if (verts.length !== normals.length) throw new Error('mesh: one normal per vertex');
+    const A = acc(mat), b0 = A.p.length / 3, P = verts.map(([u, v, w]) => L(F, u, v, w));
+    const N = normals.map(([a, b, c]) => norm([0, 1, 2].map(i => a * F.U[i] + b * F.V[i] + c * F.W[i])));
+    for (let k = 0; k < P.length; k++) { A.p.push(...P[k]); A.n.push(...N[k]); }
+    for (let t = 0; t + 2 < idx.length; t += 3) {
+      const [a, b, c] = [idx[t], idx[t + 1], idx[t + 2]], g = cross(sub(P[b], P[a]), sub(P[c], P[a]));
+      if (len(g) < 1e-14) continue;
+      const m = [0, 1, 2].map(i => N[a][i] + N[b][i] + N[c][i]);
+      if (dot(g, m) >= 0) A.i.push(b0 + a, b0 + b, b0 + c); else A.i.push(b0 + a, b0 + c, b0 + b);
+    }
+  };
+  return { L, frame, turn, box, prism: prismL, tube: (mat, p, q, r, seg = 12) => tube(mat, p, q, r, seg), sphere: (mat, c, r, seg = 12) => sphere(mat, c, r, seg), cone, disc, uvLocal, mesh };
 })();
+// Car sheet mode (tools/dev/car-sheet.mjs): build one car module alone in a frame at the origin
+// (U forward, V up, W to the car's right), write its triangles to a JSON file and stop.
+if (process.env.LK_CAR_SHEET) {
+  const mod = await import(new URL(process.env.LK_CAR_SHEET, `file://${process.cwd()}/`).href);
+  stage('sheet', 'Car sheet'); part('car');
+  mod.build(api, { o: [0, 0, 0], U: [1, 0, 0], V: [0, 1, 0], W: [0, 0, 1] });
+  const prims = Object.fromEntries([...nodes.get('car').prims].map(([m, g]) => [m, { p: g.p, n: g.n, i: g.i }]));
+  writeFileSync(process.env.LK_CAR_SHEET_OUT, JSON.stringify({ prims, mats: mod.MATS || {} }));
+  process.exit(0);
+}
 // A frame on a plan wall face (feet): origin on the face at floor level, U along the wall, V up, W out of the wall into the room.
 const wallFrame = (x, y, out, h0) => { const W = { '+x': [1, 0, 0], '-x': [-1, 0, 0], '+z': [0, 0, 1], '-z': [0, 0, -1] }[out]; return { o: [x * FT, h0, y * FT], U: norm(cross([0, 1, 0], W)), V: [0, 1, 0], W }; };
 
@@ -698,7 +724,7 @@ part('glazing-headroom', { level: FLOORS + 1 });
 boxF('door', 11.75 - 2.75, 11.75, 34.6, 34.6 + 0.04 / FT, ROOF, ROOF + 2.08); // terrace door, open onto the terrace
 for (let k = 1; k <= 6; k++) cylinder('steel', (W1.s + (W1.e - W1.s) * k / 7) * FT, 39.25 * FT, 0.016, ROOF + W1.sill, ROOF + W1.head, 10); // W1 bars, bare steel
 
-stage('landscape', 'Paving, compound wall and gates');
+stage('landscape', 'Paving, compound wall, gates and parked cars');
 part('paving');
 polyF('paving', PLOT, 0, 0.15);
 { // driveway ramp from the road edge up to the parking floor
@@ -745,6 +771,18 @@ part('gate'); // as built: brown slatted double gate for cars (shut), a wicket g
     sphere('brown', [px * FT, GATE.top + 0.2, py * FT], 0.07);
   }
 }
+// The client's cars (VLL, 2026-12-15) in the drawing's car parks 1-3 (x 14.26-27.84 ft, y 2.0-10.75 / 10.75-19.25 /
+// 19.25-28.0), reversed in with the nose to the aisle and the tail 0.35 m off the right-hand wall. Each car sits between the
+// columns: B4 (x 14.75-16.75, y 18.59-19.25) splits bays 2 and 3; the Fortuner's mirror clears B4 by about 4 cm, and the LaFerrari (the narrowest mirrors) leaves about 0.58 m to walk past to the
+// door into the store room.
+const PARKED = [['bmw', 6.375], ['fortuner', 14.9], ['ferrari', 22.75]].filter(([k]) => CARS[k].build);
+if (PARKED.length) {
+  part('cars', { level: 0 });
+  for (const [k, yc] of PARKED) {
+    const xr = 27.837 - 0.35 / FT, xc = xr - CARS[k].SPEC.length / 2 / FT;
+    CARS[k].build(api, { o: [xc * FT, PLINTH, yc * FT], U: [-1, 0, 0], V: [0, 1, 0], W: [0, 0, -1] });
+  }
+}
 
 // ---------------------------------------------------------------- write glTF
 const MAT = { // [name, sRGB colour, roughness, metalness, alpha, emissive colour]
@@ -773,7 +811,7 @@ const doc = new Document();
 doc.getRoot().getAsset().generator = 'VLL lakshmi-enclave tools/build-model.mjs';
 const buffer = doc.createBuffer();
 const mats = {}, texOf = k => TEXTURES[k] || (/^stone[123]$/.test(k) ? TEXTURES.stone : null), images = new Map();
-Object.assign(MAT, DOORS.MATS || {}, FIX.MATS || {});
+Object.assign(MAT, DOORS.MATS || {}, FIX.MATS || {}, CAR_KIT.MATS || {}, ...Object.values(CARS).map(c => c.MATS || {}));
 for (const [k, [name, hex, rough, metal, alpha = 1, glow]] of Object.entries(MAT)) {
   const T = JPEG.encodeJPEG && texOf(k);
   const tint = T ? (/^stone[123]$/.test(k) ? hex : T.tint || '#FFFFFF') : hex;
@@ -865,7 +903,8 @@ const meta = {
     ],
   },
   as_built: 'The front follows VLL\'s photos of the finished building (2026-12-14): eyebrows, glass sit-out railings, lobby and staircase windows with brown surrounds and bare steel bars, grooved cladding, louvred steel screens, the stone mosaic in the sit-outs (seen on the ground floor; VLL asked for it on every floor), the name board and the gates. No lift room or water tank on the roof (VLL asked to remove them). Sizes are measured off the photos. Inside, the finishes follow VLL\'s walk-through video (2026-12-14): beige marble-look floor tiles, dark tiles in the kitchen, utility and balcony, a teal and a blue bathroom, a white marble pooja with gold strips, black granite in the lift lobby, flower-pattern sit-out tiles, a grey louvred steel safety door, carved teak main and pooja doors, laminate room doors, white uPVC windows with white grills, a black granite kitchen counter, WCs and basins.',
-  assumed: ['Doors shown open as drawn; the flat safety grill folded, the car gate shut and the wicket gate open', 'Front sizes (measured off photos, not drawn)', '1 ft sunshades over the side and rear windows', 'Floor bands on the sides and rear', 'Headroom 2.75 m', 'Compound wall 1.5 m at the sides and rear', 'Road width', 'The bathroom by bedroom 2 is built as drawn, with the dress between (the video suggests the dress may be part of the bathroom)'],
+  cars: 'The client\'s cars (photos, 2026-12-15) in car parks 1-3, reversed in: car park 1 a Vision BMW Alpina (width, height and wheelbase estimated), car park 2 a Toyota Fortuner Legender, car park 3 a yellow Ferrari LaFerrari. Plates blank.',
+  assumed: ['Vision BMW Alpina width 1.98 m, height 1.36 m and wheelbase 3.05 m (not published)', 'Doors shown open as drawn; the flat safety grill folded, the car gate shut and the wicket gate open', 'Front sizes (measured off photos, not drawn)', '1 ft sunshades over the side and rear windows', 'Floor bands on the sides and rear', 'Headroom 2.75 m', 'Compound wall 1.5 m at the sides and rear', 'Road width', 'The bathroom by bedroom 2 is built as drawn, with the dress between (the video suggests the dress may be part of the bathroom)'],
 };
 writeFileSync(here(`../model/${files.meta}`), JSON.stringify(meta, null, 1));
 const b64 = readFileSync(here(`../model/${files.meshopt}`)).toString('base64');

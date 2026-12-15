@@ -412,7 +412,7 @@
   {
    "node": "stage-13-landscape",
    "stage": 13,
-   "label": "Paving, compound wall and gates",
+   "label": "Paving, compound wall, gates and parked cars",
    "parts": [
     {
      "node": "paving",
@@ -425,6 +425,11 @@
     {
      "node": "gate",
      "stage": 13
+    },
+    {
+     "node": "cars",
+     "stage": 13,
+     "level": 0
     }
    ]
   }
@@ -1184,14 +1189,61 @@
   "Carving",
   "Louvred steel",
   "Brass",
-  "Chrome",
+  "Car chrome",
   "Frosted glass",
   "Teak groove",
   "Teak moulding",
   "Black quartz sink",
   "Yellow tap handle",
   "LED white",
-  "PVC pipe"
+  "PVC pipe",
+  "Tyre",
+  "Tyre tread",
+  "Alloy wheel",
+  "Dark alloy wheel",
+  "Brake disc",
+  "Car glass",
+  "Black trim",
+  "Gloss black",
+  "Headlamp",
+  "Running light",
+  "Tail lamp",
+  "Indicator",
+  "Number plate",
+  "Underbody",
+  "Car interior",
+  "Fortuner pearl white",
+  "Fortuner gloss black roof",
+  "Fortuner glass",
+  "Fortuner black cladding",
+  "Fortuner silver trim",
+  "Fortuner machined alloy",
+  "Fortuner lamp lens",
+  "Fortuner lower grille",
+  "Fortuner grille slat",
+  "Fortuner shut line",
+  "Fortuner tail LED",
+  "Fortuner reflector",
+  "LaFerrari Giallo Modena",
+  "LaFerrari carbon",
+  "LaFerrari tinted glass",
+  "LaFerrari tail mesh",
+  "LaFerrari forged wheel",
+  "LaFerrari lamp lens",
+  "Ferrari badge yellow",
+  "Ferrari badge black",
+  "Ferrari badge green",
+  "Ferrari badge white",
+  "Ferrari badge red",
+  "LaFerrari exhaust tip",
+  "LaFerrari tail lamp",
+  "BMW Alpina grey-green paint",
+  "Kidney and light line glow",
+  "Tail light bar",
+  "Roundel blue",
+  "Roundel white",
+  "Turbine wheel",
+  "Turbine wheel dish"
  ],
  "walk": {
   "eye_m": 1.5,
@@ -1279,7 +1331,9 @@
   ]
  },
  "as_built": "The front follows VLL's photos of the finished building (2026-12-14): eyebrows, glass sit-out railings, lobby and staircase windows with brown surrounds and bare steel bars, grooved cladding, louvred steel screens, the stone mosaic in the sit-outs (seen on the ground floor; VLL asked for it on every floor), the name board and the gates. No lift room or water tank on the roof (VLL asked to remove them). Sizes are measured off the photos. Inside, the finishes follow VLL's walk-through video (2026-12-14): beige marble-look floor tiles, dark tiles in the kitchen, utility and balcony, a teal and a blue bathroom, a white marble pooja with gold strips, black granite in the lift lobby, flower-pattern sit-out tiles, a grey louvred steel safety door, carved teak main and pooja doors, laminate room doors, white uPVC windows with white grills, a black granite kitchen counter, WCs and basins.",
+ "cars": "The client's cars (photos, 2026-12-15) in car parks 1-3, reversed in: car park 1 a Vision BMW Alpina (width, height and wheelbase estimated), car park 2 a Toyota Fortuner Legender, car park 3 a yellow Ferrari LaFerrari. Plates blank.",
  "assumed": [
+  "Vision BMW Alpina width 1.98 m, height 1.36 m and wheelbase 3.05 m (not published)",
   "Doors shown open as drawn; the flat safety grill folded, the car gate shut and the wicket gate open",
   "Front sizes (measured off photos, not drawn)",
   "1 ft sunshades over the side and rear windows",

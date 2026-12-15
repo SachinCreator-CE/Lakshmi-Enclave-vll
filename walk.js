@@ -54,6 +54,31 @@
     let active = false, level = -1, yaw = 0, pitch = 0, vx = 0, vz = 0, eyeY = 0, bob = 0, labelsDue = 0, glide = null;
     const keys = Object.create(null), joy = { id: null, f: 0, t: 0 };
 
+    // ------------------------------------------------------------ the hero (hero.js)
+    // In hero view you see him walk, from behind and over his right shoulder; the camera pulls in when a wall or a
+    // ceiling is in the way, and he fades out when it gets too close. Eye view is the plain walk camera at eye height.
+    const HERO = window.createLakshmiHero ? window.createLakshmiHero(THREE) : null;
+    const CAM_BACK = 2.3, CAM_UP = 0.05, CAM_SIDE = 0.28, HEAD = 1.55;
+    const T = new THREE.Vector3(), R = new THREE.Vector3(), VIEW_PITCH = -0.16;
+    let third = !!HERO, heroYaw = 0, feetY = 0, camDist = CAM_BACK, lift = 0;
+    const LIFTS = [0, 0.25, 0.5, 0.75, 1.0];                            // how far the camera may climb (radians) to keep him in view in small rooms
+    const PP_MIN = -1.4;                                                // never tip the camera past this (straight down is -1.57)
+    const camDir = (el, out, from = pitch) => {                         // from his head back to the camera, at pitch `from` less el
+      const pp = Math.max(PP_MIN, from - el), cp = Math.cos(pp), side = CAM_SIDE * (1 - el);
+      return out.set(Math.sin(yaw) * cp * CAM_BACK + Math.cos(yaw) * side, -Math.sin(pp) * CAM_BACK + CAM_UP, Math.cos(yaw) * cp * CAM_BACK - Math.sin(yaw) * side);
+    };
+    const clearance = dir => { const want = dir.length(); dir.divideScalar(want); const h = castAll(near, T, dir, want + 0.3)[0]; return h ? Math.max(0.2, h.distance - 0.3) : want; };
+    if (HERO) { HERO.root.visible = false; scene.add(HERO.root); }
+    const heroBtn = $('heroBtn');
+    function setThird(on) {
+      third = !!HERO && on;
+      heroYaw = yaw; feetY = pos.y; camDist = CAM_BACK; lift = 0;
+      if (HERO) { HERO.setOpacity(1); HERO.root.visible = active && third; }
+      if (heroBtn) heroBtn.setAttribute('aria-pressed', String(third));
+      if (active) say(coarse ? (third ? 'Hero view' : 'Eye view') : third ? 'Hero view · V for eye view' : 'Eye view · V for hero view', 1800);
+    }
+    if (heroBtn) { if (HERO) heroBtn.addEventListener('click', () => setThird(!third)); else heroBtn.hidden = true; }
+
     // One axis at a time, so you slide along walls. Feelers at three heights stop you at walls, rails and low beams;
     // two more at the sides catch door jambs. Returns 1 (moved), 0 (blocked), or, when only one side feeler is blocked,
     // the sideways step {nx, nz} that would take you into the opening.
@@ -188,7 +213,7 @@
     const marker = new THREE.Group();
     marker.add(new THREE.Mesh(new THREE.CircleGeometry(0.2, 40), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.4, depthWrite: false })));
     marker.add(new THREE.Mesh(new THREE.RingGeometry(0.15, 0.2, 40), new THREE.MeshBasicMaterial({ color: '#b5542c', transparent: true, opacity: 0.95, depthWrite: false })));
-    marker.children.forEach(m => { m.rotation.x = -Math.PI / 2; m.renderOrder = 3; });
+    marker.children.forEach(m => { m.rotation.x = -Math.PI / 2; m.renderOrder = 3; m.material.depthTest = false; }); // over the hero too
     marker.visible = false; scene.add(marker);
     const showMarker = p => { if (p) marker.position.set(p.x, p.y + 0.015, p.z); marker.visible = !!p; };
 
@@ -248,6 +273,7 @@
     addEventListener('keydown', e => {
       if (!active) return;
       if (e.code === 'Escape') { e.preventDefault(); exit(); return; }
+      if (e.code === 'KeyV' && !e.metaKey && !e.ctrlKey && !e.altKey && !e.repeat && !(e.target && e.target.closest && e.target.closest('select, input, textarea'))) { e.preventDefault(); setThird(!third); return; }
       if (e.metaKey || e.ctrlKey || e.altKey || !MOVE.has(e.code)) return;
       if (e.target && e.target.closest && e.target.closest('select, input, textarea')) return;
       keys[e.code] = true; e.preventDefault();
@@ -287,8 +313,8 @@
     }
     function place(p, faceYaw) {
       pos.copy(p); vx = vz = 0; glide = null; showMarker(null);
-      if (faceYaw !== undefined) { yaw = faceYaw; pitch = -0.04; }
-      eyeY = pos.y + EYE;
+      if (faceYaw !== undefined) { yaw = faceYaw; pitch = third ? VIEW_PITCH : -0.04; }
+      eyeY = pos.y + EYE; heroYaw = yaw; feetY = pos.y; camDist = CAM_BACK; lift = 0;
       const k = levelAt(pos.y); if (k !== level) setLevel(k); else labelsDue = 0;
     }
     function toSpot(i) {
@@ -335,8 +361,9 @@
       const s = SPOTS[i] || SPOTS[0];
       place(standAt(s.pos[0], s.pos[2], s.pos[1], 0.3, 0.6) || new THREE.Vector3(...s.pos), s.yaw);
       update(0);
-      say(coarse ? 'Drag to look around · use the pad to walk · tap the floor to walk there'
-        : 'Drag to look around · W A S D or the arrow keys to walk · Shift to run · click the floor to walk there · Esc to leave', 9000);
+      if (HERO) { HERO.setOpacity(1); HERO.root.visible = third; }
+      say(coarse ? 'Drag to look around · use the pad to walk · tap the floor to walk there' + (HERO ? ' · Hero view switches to eye view' : '')
+        : 'Drag to look around · W A S D or the arrow keys to walk · Shift to run · click the floor to walk there · V switches hero and eye view · Esc to leave', 9000);
     }
     function exit() {
       if (!active) return;
@@ -345,6 +372,7 @@
       glide = null; drag = null; joy.id = null; joy.f = joy.t = 0; knob.style.transform = '';
       showMarker(null); hint.classList.remove('on'); canvas.classList.remove('grabbing');
       dressUp(false);
+      if (HERO) HERO.root.visible = false;
       camera.fov = saved.fov; camera.near = saved.near; camera.updateProjectionMatrix();
       hemi.intensity = saved.hemi; hemi.groundColor.copy(saved.ground); scene.environmentIntensity = saved.env;
       for (const r of tags) { r.t.position.y = r.y0; r.t.visible = false; }
@@ -385,16 +413,40 @@
       }
       const a = 1 - Math.exp(-dt * 10);
       vx += (wx - vx) * a; vz += (wz - vz) * a;
+      const px = pos.x, pz = pos.z;
       const [okx, okz] = move(vx * dt, vz * dt);
+      const moved = dt > 0 ? Math.hypot(pos.x - px, pos.z - pz) / dt : 0;
       if (!okx) vx *= 0.5;
       if (!okz) vz *= 0.5;
 
       const k = levelAt(pos.y); if (k !== level) setLevel(k);
       eyeY += (pos.y + EYE - eyeY) * (1 - Math.exp(-dt * 12));
       const sp = Math.hypot(vx, vz);
-      if (!reduce && sp > 0.15) bob += dt * sp * 9.6;
-      camera.position.set(pos.x, eyeY + (reduce ? 0 : Math.sin(bob) * 0.014 * Math.min(1, sp / WALK)), pos.z);
-      camera.rotation.set(pitch, yaw, 0, 'YXZ');
+      if (third) {
+        feetY += (pos.y - feetY) * (1 - Math.exp(-dt * 14));       // steps up and down are smoothed, as for the eye
+        if (moved > 0.1) { let d = Math.atan2(-vx, -vz) - heroYaw; d = Math.atan2(Math.sin(d), Math.cos(d)); heroYaw += d * (1 - Math.exp(-dt * 9)); }
+        HERO.root.position.set(pos.x, feetY, pos.z); HERO.root.rotation.y = heroYaw;
+        HERO.update(dt, moved, !!(keys.ShiftLeft || keys.ShiftRight));
+        // Behind him along the view, over his right shoulder. In a small room the camera climbs (looking down on him)
+        // until it has about 1.4 m of clear space, then is pulled in to just short of anything still in the way.
+        T.set(pos.x, feetY + HEAD, pos.z);
+        // The climb is judged from the default view pitch, not the one you dragged to, so looking up and down
+        // always tilts the view the way you drag; with reduced motion the camera goes straight to its place.
+        let goal = LIFTS[LIFTS.length - 1], best = -1;
+        for (const el of LIFTS) { const c = clearance(camDir(el, D, VIEW_PITCH)); if (c >= 1.4) { goal = el; break; } if (c > best + 0.05) { best = c; goal = el; } }
+        lift = reduce ? goal : lift + (goal - lift) * (1 - Math.exp(-dt * (goal > lift ? 6 : 2)));
+        const room = clearance(camDir(lift, D));                         // D is now the unit direction
+        camDist = reduce || room < camDist ? room : camDist + (room - camDist) * (1 - Math.exp(-dt * 3));
+        camera.position.copy(T).addScaledVector(D, camDist);
+        // keep the lens clear of a wall alongside (the ray above runs nearly parallel to it)
+        R.set(Math.cos(yaw), 0, -Math.sin(yaw));
+        for (const k of [1, -1]) { R.multiplyScalar(k); const h = castAll(near, camera.position, R, 0.18)[0]; if (h) camera.position.addScaledVector(R, h.distance - 0.18); R.multiplyScalar(k); }
+        HERO.setOpacity((camDist - 0.7) / 0.25);
+      } else {
+        if (!reduce && sp > 0.15) bob += dt * sp * 9.6;
+        camera.position.set(pos.x, eyeY + (reduce ? 0 : Math.sin(bob) * 0.014 * Math.min(1, sp / WALK)), pos.z);
+      }
+      camera.rotation.set(third ? Math.max(PP_MIN, pitch - lift * 0.85) : pitch, yaw, 0, 'YXZ');
 
       labelsDue -= dt;
       if (labelsDue <= 0) { labelsDue = 0.25; updateLabels(); }
@@ -406,7 +458,9 @@
       glideTo(x, z) { if (active) walkTo(new THREE.Vector3(x, pos.y, z)); },       // metres, for scripted tours and tests
       view(y, p = pitch) { yaw = y; pitch = Math.max(-1.25, Math.min(1.25, p)); },
       get active() { return active; },
-      get state() { return { pos: pos.toArray(), yaw, pitch, level, gliding: !!glide }; },
+      get third() { return third; },
+      setThird,
+      get state() { return { pos: pos.toArray(), yaw, pitch, level, gliding: !!glide, third, heroYaw, camDist, lift }; },
     };
   };
 })();

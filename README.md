@@ -14,14 +14,15 @@ Open `preview.html` to check everything (see "Preview" below).
 | `data/house.json` | House facts for the site: plot, setbacks, footprint, areas, rooms, door and window schedule, levels, facing, and what was built differently from the drawing. |
 | `plans/typical-floor.svg`, `plans/stilt-floor.svg` | Clean web plans of the flat floors (ground to 3rd) and the stilt floor (parking), with a draw-on animation (`class="draw"`). Road at the bottom. |
 | `plans/plans.js` | The same SVGs as `window.LAKSHMI_PLANS`, for the preview. |
-| `model/lakshmi-enclave.meshopt.glb` | The 3D model for the website (about 1.25 MB, meshopt-compressed, textures included). |
-| `model/lakshmi-enclave.glb` | The same model uncompressed (about 5.5 MB), for Blender or other tools. |
+| `model/lakshmi-enclave.meshopt.glb` | The 3D model for the website (about 1.7 MB, meshopt-compressed, textures included). |
+| `model/lakshmi-enclave.glb` | The same model uncompressed (about 7 MB), for Blender or other tools. |
 | `model/lakshmi-enclave.meta.json` | Stages, levels, room label positions, start points for walking inside, what follows the photos and what is assumed. |
 | `model/lakshmi-enclave.glb.js` | Model and meta as scripts, for the preview. |
 | `index.html` | Sends visitors on to `preview.html` (for GitHub Pages). |
 | `preview.html` | A page to check the model and plans, and to walk through the building. |
 | `walk.js` | Walking inside, for `preview.html`. |
-| `tools/` | The scripts that make all of the above. `tools/lib/` holds the tile and wood textures (drawn by code, stored in the model as JPEG) and the detailed doors, taps, basins, WCs, lights and switches. |
+| `hero.js` | The walker you see in walk mode: a man built and animated by code, no download. |
+| `tools/` | The scripts that make all of the above. `tools/lib/` holds the tile and wood textures (drawn by code, stored in the model as JPEG) and the detailed doors, taps, basins, WCs, lights and switches. `tools/lib/car-*.mjs` are the three parked cars, built on `tools/lib/car-kit.mjs` (body shells, glass, wheels). `tools/dev/car-sheet.mjs` draws one car from six sides into a JPEG to check it: `node dev/car-sheet.mjs lib/car-fortuner.mjs out.jpg`. |
 
 ## The house
 
@@ -62,6 +63,18 @@ The drawing shows only walls, doors and windows. The finishes inside follow VLL'
 - Lights and switches: LED tube lights on the walls at 2.4 m (one over the kitchen opening in the living room), round lights on the ceilings of the bathrooms, utility, balcony, lobby and pooja, and switch plates at 1.37 m.
 - Sizes: checked against the video frame by frame (door heads against the ceiling, the kitchen counter at 0.85 m and its tiles to 2.1 m, window sills, skirting, tile sizes). The overall scale matches; the heights above are the ones that were changed to match.
 
+## Parked cars
+
+The client's cars, from the photos VLL sent (2026-12-15), stand in the drawing's car parks 1 to 3, reversed in with the nose to the aisle. Car park 4 is empty.
+
+| Car park | Car | Notes |
+| --- | --- | --- |
+| 1 | Vision BMW Alpina, deep grey-green | The 2026 design study in the photo. Its length (5.20 m) is published; the width (1.98 m), height (1.36 m) and wheelbase (3.05 m) are estimates. At 5.2 m its nose reaches about 0.3 m into car park 4. |
+| 2 | Toyota Fortuner Legender, white with a black roof | 4.795 × 1.855 × 1.835 m. Its mirror clears column B4 by about 4 cm. |
+| 3 | Ferrari LaFerrari, yellow | 4.702 × 1.992 × 1.116 m. It has the narrowest mirrors, so it takes the bay by the store-room door and leaves about 0.58 m to walk past. |
+
+The shapes, lights, grilles, badges and lettering follow the photos and the real cars; the plates are blank. Parts the photos don't show (the Alpina's and the LaFerrari's tails) are drawn from the real cars or kept simple. Each car is about 19,000 triangles.
+
 ## The model
 
 Units are metres. X runs along the plot width (east to west, left to right seen from the road), Y is up, Z runs from the rear to the road (+Z is north). The origin is the rear-left plot corner at road level.
@@ -80,7 +93,7 @@ The model is built in 13 stages, each a group node with `extras.stage` and `extr
 10. Block walls
 11. Facade: eyebrows, window surrounds, cladding, railings, name board
 12. Floors, ceilings, windows, doors and grills
-13. Paving, compound wall and gates
+13. Paving, compound wall, gates and parked cars
 
 Each stage holds parts (`frame-L1`, `masonry-L2`, `glazing-L3`, `finish-L4` and so on). `extras.level` is 0 for the stilt floor, 1 to 4 for the flat floors (ground to 3rd) and 5 for the terrace. Footings, columns and beams come from `structure.json`. Walls, doors and windows come from the drawing. The front comes from the photos.
 
@@ -136,7 +149,7 @@ Run that from this folder, then open <http://localhost:8765/preview.html>. It ne
 - Blueprint switches to a line drawing.
 - Cut at shows one floor from above with the room names.
 - Plans opens the SVGs.
-- Walk inside puts you at eye height (1.5 m, with a field of view set by the screen shape, so a wide screen looks like the video rather than a fish-eye) in the ground floor lift lobby, facing the flat's main door. Open `preview.html#walk` to start there directly.
+- Walk inside starts in hero view: you see a man walking, from behind and over his right shoulder, in the ground floor lift lobby, facing the flat's main door. Hero view (or V) switches to the eye-height view (1.5 m, with a field of view set by the screen shape, so a wide screen looks like the video rather than a fish-eye). Open `preview.html#walk` to start there directly.
 
 ### Walking inside
 
@@ -147,10 +160,13 @@ Run that from this folder, then open <http://localhost:8765/preview.html>. It ne
 | Turn | Left and right arrows, or Q and E | The pad |
 | Walk to a spot | Click the floor (a ring shows where) | Tap the floor |
 | Jump somewhere | Click the map, or pick a place in Go to | The same |
+| Hero or eye view | V or Hero view | Hero view |
 | Leave | Esc or Exit walk | Exit walk |
 
 - You can walk from the street up the two steps and through the wicket gate into the lift lobby, on into the parking, up the stairs to every floor and out onto the terrace.
 - Walls, railings, parapets, door leaves, gates, louvred screens, counters and glass stop you. You step up stairs and kerbs, but you can't step off a drop more than half a metre.
+- In hero view the walker swings his arms and legs as he walks, leans into a run with Shift and breathes when he stands still. In small rooms the camera rises and looks down on him so he stays in view; where there is no room at all he fades out. He is a generic figure, not anyone in particular. His feet are not placed on each stair tread, and he can brush a wall edge.
+- The cars stop you like walls.
 - Room names show when you can see them. The line under the title names the floor and the room you are in.
 - While walking, the soffits and beams show as white plaster and the stairs as granite. Leaving puts the model back as it was.
 - Go to has the street, the parking, the lobby of each flat floor, the ground floor living room and the terrace. They come from `walk.spots` in the meta.

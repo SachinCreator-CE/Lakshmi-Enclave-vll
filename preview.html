@@ -69,7 +69,7 @@
   #walkHint.on { opacity: 1; transform: translate(-50%, 0); }
   #fade { position: fixed; inset: 0; background: var(--paper); opacity: 0; pointer-events: none; transition: opacity 0.18s; }
   #fade.on { opacity: 1; }
-  @media (max-width: 640px) { #walkBar { top: 66px; left: 14px; right: 14px; justify-content: center; } #mini { width: 124px; } #walkHint { bottom: 168px; } }
+  @media (max-width: 640px) { #walkBar { top: 66px; left: 14px; right: 14px; justify-content: center; flex-wrap: wrap; } #walkGo { max-width: 46vw; } #mini { width: 124px; } #walkHint { bottom: 168px; } }
   @media (prefers-reduced-motion: reduce) { #walkHint, #fade { transition: none; } }
 </style>
 </head>
@@ -110,6 +110,7 @@
 </aside>
 <div id="walkBar" class="bar walk-only" role="toolbar" aria-label="Walk">
   <select id="walkGo" aria-label="Go to a place in the building"></select>
+  <button id="heroBtn" aria-pressed="true" aria-keyshortcuts="V" title="See the walker from behind; turn it off for the eye-height view (V)">Hero view</button>
   <button id="mapBtn" aria-pressed="true" aria-controls="mini">Map</button>
   <button id="walkExit" title="Back to the model view (Esc)">Exit walk</button>
 </div>
@@ -120,6 +121,7 @@
 
 <script src="model/lakshmi-enclave.glb.js"></script>
 <script src="plans/plans.js"></script>
+<script src="hero.js"></script>
 <script src="walk.js"></script>
 <script type="importmap">
 { "imports": {
